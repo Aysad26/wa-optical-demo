@@ -1,5 +1,5 @@
 import {createAssemblyFragmentHero} from './griddler-variants.js?v=card-grid';
-import {createSmoothFragmentHero} from './mobile-cycle.js?v=held-pose';
+import {JOIN_END, createSmoothFragmentHero} from './mobile-cycle.js?v=single-pass';
 
 const preference=matchMedia('(prefers-reduced-motion: reduce)');
 const mobile=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)');
@@ -8,7 +8,7 @@ for(const stage of document.querySelectorAll('[data-wa17]'))attach(stage);
 function attach(stage) {
   const input={type:'',active:false,assembled:false};
   let renderer,gen=0,raf=0,deadline=0,observed=!('IntersectionObserver' in window);
-  let mode='manual',paused=false;
+  let mode='manual',paused=false,openingPass=true;
   let pointerId=null,startX=0,startY=0,last=0,time=0;
   let accumulated=0,runningSince=null;
   const live=()=>observed&&!document.hidden;
@@ -28,7 +28,17 @@ function attach(stage) {
     raf=0;
     if(mode!=='loop'||!renderer||!live()||paused)return;
     if(runningSince===null)runningSince=now;
-    const wait=renderer.frame(accumulated+now-runningSince);
+    const elapsed=accumulated+now-runningSince;
+    if(openingPass && elapsed>=JOIN_END){
+      suspend();
+      accumulated=JOIN_END;
+      paused=true;
+      openingPass=false;
+      renderer.frame(accumulated);
+      controls();
+      return;
+    }
+    const wait=renderer.frame(elapsed);
     // No animation frames are needed while the mark holds a fixed pose.
     if(wait>1000/60)deadline=setTimeout(()=>{deadline=0;schedule();},wait-1000/60);
     else schedule();
@@ -63,7 +73,7 @@ function attach(stage) {
   }
   function activate(){
     if(!renderer)return;
-    if(mode==='loop'){suspend();paused=!paused;}
+    if(mode==='loop'){suspend();openingPass=false;paused=!paused;}
     else input.assembled=!input.assembled;
     controls();schedule();
   }
@@ -104,7 +114,7 @@ function attach(stage) {
   preference.addEventListener?.('change',init);mobile.addEventListener?.('change',init);
   async function init(){
     const generation=++gen;suspend();renderer?.dispose();renderer=undefined;
-    stage.removeAttribute('data-wa17-ready');accumulated=0;time=0;paused=false;
+    stage.removeAttribute('data-wa17-ready');accumulated=0;time=0;paused=false;openingPass=true;
     input.active=false;input.assembled=false;
     mode=mobile.matches&&!preference.matches?'loop':'manual';
     try{
