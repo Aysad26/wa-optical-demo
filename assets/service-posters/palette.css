@@ -1,0 +1,10 @@
+/* The poster palette is separate from the project covers, which retain their color. */
+#services .svc-visual { background-color: #151515; }
+#services .svc-card--accent .svc-visual { background-color: #caff32; }
+#services .svc-card:not(.svc-card--accent) .svc-visual img,
+.current-spec-posters img[src$="/gov.svg"],
+.optical-site .opt-service-plate .opt-art-window img.opt-plate-img {
+  filter: grayscale(1);
+}
+.optical-site .i-service .opt-service-plate { background-color: #e8e8e8; }
+.optical-site .i-service .opt-service-plate[data-opt-plate="bitrix"] { background-color: #caff32; }

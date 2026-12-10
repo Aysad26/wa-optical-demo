@@ -1,0 +1,6 @@
+/* The actual case cover always occupies the box; the optical impression is
+   transparent wherever the original print has already reached full resolution. */
+#works .project-visual.wa-resolution-source{position:relative;isolation:isolate}
+.wa-resolution-pass{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+.wa-resolution-pass[hidden]{display:none}
+@media print,(prefers-reduced-motion:reduce){.wa-resolution-pass{display:none!important}}

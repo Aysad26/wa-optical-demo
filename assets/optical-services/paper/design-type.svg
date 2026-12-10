@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540"><defs><linearGradient id="os-aa-paper" x2="0.86" y2="1"><stop stop-color="#f55c47" /><stop offset=".48" stop-color="#f0472c" /><stop offset="1" stop-color="#eb3e2c" /></linearGradient>
+ <pattern id="os-aa-stock" width="17" height="13" patternUnits="userSpaceOnUse"><path fill="#59211a" fill-opacity=".21" d="M2.1 4.1h.48v.48H2.1zm9.2-3.1h.5v.5h-.5zm3.6 8.4h.48v.48h-.48zM7.5 10h.42v.42h-.42z" /></pattern>
+</defs><rect width="720" height="540" fill="url(#os-aa-paper)" />
+<rect width="720" height="540" fill="url(#os-aa-stock)" opacity=".40" />
+</svg>

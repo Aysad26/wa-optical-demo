@@ -1,0 +1,23 @@
+/* Five films, with the same quiet editorial caption on each. */
+.atlas-home #services .svc-caption{display:block;padding-top:clamp(11px,1.23vw,20px)}
+.atlas-home #services .svc-caption h3,.wa-site.services-page #services .atlas-entry-title{display:block}
+.atlas-home #services .svc-caption h3{width:fit-content;max-width:100%;font-weight:500;letter-spacing:-.058em}
+.atlas-home #services .svc-caption p{font-size:clamp(15px,1.12vw,18px);margin-top:5px}
+.atlas-home .atlas-cards .svc-card:is(:focus-visible,:hover) h3{text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.13em}
+.atlas-home #services .atlas-cards{row-gap:clamp(32px,3.8vw,57px)}
+@media(hover:none){.atlas-home #services .svc-card:hover:not(:focus-visible) h3{text-decoration:none}}
+.wa-service-page .wa-art-hero figure[data-kinetic-detail]{display:block;aspect-ratio:auto!important;overflow:visible!important;background:none!important}
+.wa-service-page .wa-art-hero [data-kinetic-detail] .svc-visual{display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:4/3;overflow:hidden}
+.wa-service-page .wa-art-hero [data-kinetic-detail] .svc-visual>img{position:static!important;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;filter:none!important}
+.wa-service-page .wa-art-hero [data-kinetic-detail] figcaption{display:flex;justify-content:flex-end;background:#fff;color:#151611}
+.kinetic-play{display:none;border:0;border-radius:0;background:none;padding:8px 0 8px 12px;min-height:44px;font:500 14px/1.3 var(--wa-type,Inter,sans-serif);color:#151611;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+[data-motion-ready] .kinetic-play{display:inline-block}
+.kinetic-play:focus-visible{outline:2px solid #151611;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){[data-motion-ready] .kinetic-play{display:none}}
+/* The typeset stays in place. On entry the ink registers against a common baseline. */
+@media(prefers-reduced-motion:no-preference){
+ .atlas-home .hero-copy h1 span{transform-origin:left center;animation:wa-ink-settle .73s cubic-bezier(.20,.78,.23,1) backwards}
+ .atlas-home .hero-copy h1 span:nth-child(2){animation-delay:.06s}
+ .atlas-home .hero-copy h1 span:nth-child(3){animation-delay:.12s}
+ @keyframes wa-ink-settle{from{transform:translateY(.12em) scaleX(.97);clip-path:inset(0 0 15% 0)}to{transform:none;clip-path:inset(-7% 0 -12% 0)}}
+}

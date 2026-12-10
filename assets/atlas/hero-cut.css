@@ -1,0 +1,12 @@
+/* A single interactive mark on unprinted white. The sign itself is the control. */
+.atlas-home .wa17-stage::before,.atlas-home .wa17-stage::after{content:none;background:none}
+.atlas-home .hero-scene .wa17-stage{background:#fff;aspect-ratio:87.9 / 63.2;min-width:0}
+.atlas-home .hero-scene .wa17-fallback{inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);transform:none;object-fit:contain}
+@media(min-width:761px){
+ .atlas-home .hero{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);column-gap:clamp(16px,2vw,36px);padding-block:clamp(30px,3.2vw,58px)}
+ .atlas-home .hero-scene{width:calc(100% + clamp(16px,2.6vw,64px));align-self:center}
+}
+@media(max-width:760px){
+ .atlas-home .hero-scene{--bleed:calc(var(--gutter) - 7px);width:calc(100% + 2 * var(--bleed));max-width:none;margin-inline:calc(-1 * var(--bleed))}
+ .atlas-home .hero-scene .wa17-stage{aspect-ratio:87.9 / 63.2}
+}

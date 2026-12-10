@@ -1,0 +1,77 @@
+/* The visual language of the home page, applied to the site's internal routes. */
+body.optical-site.wa-edition {
+  --op-paper:#fff;
+  --font-family-title:var(--wa-type);
+  --op-ink:var(--ink);
+  --op-lime:var(--signal);
+  --op-panel:#f2f3f5;
+  --op-faint:#e9ecf0;
+  --op-rule:var(--border);
+  --op-muted:var(--muted);
+  --wa-gutter:var(--gutter);
+  --op-block:clamp(68px,8.5vw,138px);
+  --wa-block-gap:clamp(22px,3.2vw,48px);
+  font-family:var(--wa-type);
+  background:#fff;
+  color:var(--ink);
+}
+.optical-site.wa-edition.wa-site .content-wrap,
+.optical-site.wa-edition.wa-site .top-screen.wa-art-hero {
+  max-width:calc(1490px + var(--wa-gutter) * 2);
+}
+.optical-site.wa-edition.wa-site:not(.home-particle) .main-inner {
+  padding-top:clamp(12px,1.5vw,22px);
+  padding-bottom:var(--op-block);
+}
+.optical-site.wa-edition :is(.inner-title,.title,.title-sm,.subtitle,.case-wrap h1,.case-wrap h2) {
+  font-family:var(--wa-type);
+  text-transform:none;
+  font-weight:600;
+  letter-spacing:-.06em;
+  text-wrap:balance;
+}
+.optical-site.wa-edition.wa-site :is(h1,h2,h3,h4,h5,h6,[role="heading"]) {
+  font-family:var(--wa-type);
+  text-transform:none;
+}
+.optical-site.wa-edition :is(.breadcrumbs,.breadcrumbs_link) {
+  color:var(--muted);
+  letter-spacing:normal;
+  text-transform:none;
+  font:500 13px/1.4 var(--wa-type);
+}
+.optical-site.wa-edition .breadcrumbs a:hover { color:var(--ink); }
+.optical-site.wa-edition :is(.description,.top-screen_description,.i-service_description,.case-intro,.review_description) {
+  font-family:var(--wa-type);
+}
+.optical-site.wa-edition.wa-site :is(.button,.top-screen-link,.tabs-head_button,.case-site-button) {
+  font-family:var(--wa-type);
+  letter-spacing:-.01em;
+  font-weight:500;
+}
+.optical-site.wa-edition.wa-site :is(.button.button-primary,.top-screen-link,.case-site-button),
+.optical-site.wa-edition.wa-site .button.button-primary[data-cta="primary"] {
+  background:var(--signal); color:var(--ink); border-color:var(--signal);
+}
+.optical-site.wa-edition.wa-site :is(.button.button-primary,.top-screen-link,.case-site-button):hover,
+.optical-site.wa-edition.wa-site .button.button-primary[data-cta="primary"]:hover {
+  background:var(--signal-hover); color:var(--ink); border-color:var(--signal-hover);
+}
+.optical-site.wa-edition.wa-site .button[data-tone="secondary"] {
+  background:#fff; color:var(--ink); border-color:var(--border);
+}
+.optical-site.wa-edition.wa-site .button[data-tone="secondary"]:hover {
+  background:var(--op-panel);color:var(--ink);
+}
+.optical-site.wa-edition :is(.form-item_input,.form-item_textarea,.form-item_select) {
+  font-family:var(--wa-type);
+}
+.optical-site.wa-edition :is(.op-register,.wa-service-index) {
+  border-color:var(--border);
+  color:var(--muted);
+}
+.optical-site.wa-edition .site-head,
+.optical-site.wa-edition .site-foot { background:#fff; }
+@media(max-width:760px){
+  body.optical-site.wa-edition { --op-block:68px; }
+}

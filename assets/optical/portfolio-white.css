@@ -1,0 +1,325 @@
+/* Portfolio and case layouts share the home edition's editorial spacing and image-first cards. */
+.optical-site .work-catalog,
+.wa-case-page.optical-site .case-main {
+  --portfolio-type: "WA Inter", "Inter Home", Inter, Arial, sans-serif;
+  --portfolio-line: var(--op-rule, #dfe2e6);
+  --portfolio-paper: var(--op-paper, #fff);
+  --portfolio-ink: var(--op-ink, #111722);
+  --portfolio-muted: var(--op-muted, #555c66);
+  --portfolio-highlight: var(--op-lime, #caff32);
+  --portfolio-section-space: clamp(59px, 7.2vw, 112px);
+  color: var(--portfolio-ink);
+  font-family: var(--portfolio-type);
+}
+.work-catalog-shell > :where(nav,section,div) { min-width: 0; }
+.work-breadcrumbs,.wa-case-page.optical-site .case-breadcrumbs {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px 11px;
+  margin: 0 0 clamp(28px,3.9vw,64px);
+  font: 500 13px/1.45 var(--portfolio-type);
+  letter-spacing: 0;
+  color: var(--portfolio-muted);
+}
+.work-breadcrumbs a,.wa-case-page.optical-site .case-breadcrumbs a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.work-breadcrumbs a:hover,.wa-case-page.optical-site .case-breadcrumbs a:hover { text-decoration: underline; }
+.work-breadcrumbs [aria-current],.wa-case-page.optical-site .case-breadcrumbs [aria-current] { color: var(--portfolio-ink); }
+.work-catalog-hero { margin-bottom: clamp(30px,4.5vw,69px); }
+.work-catalog-hero p { margin: 0; }
+.work-catalog-hero .work-catalog-kicker {
+  margin-bottom: clamp(14px,1.6vw,26px);
+  color: var(--portfolio-muted);
+  font-size: clamp(14px,1.1vw,17px);
+  font-weight: 500;
+}
+.optical-site .work-catalog .work-catalog-hero h1 {
+  margin: 0;
+  font: 600 clamp(54px,7.5vw,112px)/.98 var(--portfolio-type);
+  letter-spacing: -.075em;
+  text-transform: none;
+  text-wrap: balance;
+}
+.work-catalog-hero h1 + p {
+  max-width: 42ch;
+  margin-top: clamp(14px,2.5vw,31px);
+  color: var(--portfolio-muted);
+  font-size: clamp(16px,1.65vw,24px);
+  letter-spacing: -.025em;
+  line-height: 1.4;
+}
+.work-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border-block-start: 1px solid var(--portfolio-line);
+  padding-top: clamp(15px,2vw,25px);
+  margin-bottom: clamp(28px,3.5vw,48px);
+}
+.optical-site .work-filters .filter_item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: auto;
+  margin: 0;
+  padding: 8px clamp(13px,1.5vw,22px);
+  border: 1px solid var(--portfolio-line);
+  background: var(--portfolio-paper);
+  color: var(--portfolio-ink);
+  font: 500 clamp(13px,1.07vw,15px)/1.2 var(--portfolio-type);
+  text-transform: none;
+  text-decoration: none;
+  letter-spacing: 0;
+}
+.optical-site .work-filters .filter_item:not(.active):hover { border-color: var(--portfolio-ink); }
+.optical-site .work-filters .filter_item.active {
+  border-color: var(--portfolio-highlight);
+  background: var(--portfolio-highlight);
+  color: var(--portfolio-ink);
+}
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: clamp(30px,5.1vw,83px) clamp(13px,2.25vw,36px);
+  margin: 0;
+}
+.work-entry,.work-entry-title { min-width: 0; }
+.work-entry[hidden] { display: none !important; }
+.work-entry-link { display: block; color: inherit; text-decoration: none; }
+.work-entry-art { display: block; position: relative; overflow: hidden; background: var(--op-panel,#f2f3f5); }
+.work-entry-art img { display: block; width: 100%; height: auto; filter: none; }
+.work-entry-caption {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding-top: clamp(10px,1.2vw,15px);
+}
+.optical-site .work-entry-caption h2 {
+  margin: 0;
+  font: 500 clamp(17px,1.55vw,24px)/1.24 var(--portfolio-type);
+  letter-spacing: -.037em;
+  text-transform: none;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.work-entry-caption p { margin: 7px 0 0; color: var(--portfolio-muted); font-size: clamp(12px,1.08vw,14px); line-height: 1.4; }
+.work-entry-arrow { display: grid; place-items: center; width: 32px; height: 32px; }
+.work-entry-arrow svg,.wa-case-page .case-related-info .wa-icon { transition: transform .25s ease; }
+.work-entry-link:is(:hover,:focus-visible) .work-entry-arrow svg { transform: translate(2px,-2px); }
+.work-entry .wa-preview-video { object-position: 50% 30%; }
+
+/* One-column articles on phones; asymmetric occupied columns, including filtered lists, on wide screens. */
+@media (min-width: 1000px) {
+  @supports selector(:nth-child(1 of :not([hidden]))) {
+    .work-grid { grid-template-columns: repeat(12,minmax(0,1fr)); gap: clamp(53px,6.1vw,94px) clamp(13px,1.65vw,27px); }
+    .work-entry:nth-child(4n + 1 of :not([hidden])) { grid-column: 1 / span 7; }
+    .work-entry:nth-child(4n + 2 of :not([hidden])) { grid-column: 9 / -1; align-self: center; }
+    .work-entry:nth-child(4n + 3 of :not([hidden])) { grid-column: 1 / span 4; align-self: center; }
+    .work-entry:nth-child(4n + 4 of :not([hidden])) { grid-column: 6 / -1; }
+    .work-entry:last-child:nth-child(odd of :not([hidden])) { grid-column: 1 / span 7; }
+  }
+}
+
+/* Cases keep project color and content. The frames and information use the same neutral studio system. */
+.wa-case-page.optical-site .case-wrap {
+  --case-radius: 0;
+  --case-border: var(--portfolio-line);
+  --case-ink: var(--portfolio-ink);
+  --case-muted: var(--portfolio-muted);
+}
+.wa-case-page.optical-site .case-wrap :is(h1,h2,h3),
+.wa-case-page.optical-site .case-dialog h2 { font-family: var(--portfolio-type,"WA Inter",Inter,sans-serif); text-transform: none; }
+.wa-case-page.optical-site .case-wrap h1 {
+  max-width: 17ch;
+  font-size: clamp(42px,5.45vw,87px);
+  line-height: .99;
+  font-weight: 600;
+  letter-spacing: -.068em;
+  hyphens: none;
+  overflow-wrap: break-word;
+}
+.wa-case-page.optical-site .case-wrap h2 {
+  font-size: clamp(29px,4.05vw,57px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.061em;
+  hyphens: none;
+}
+.wa-case-page.optical-site .case-wrap h3 { font-weight: 550; letter-spacing: -.033em; }
+.wa-case-page.optical-site .case-label {
+  gap: 11px;
+  color: var(--portfolio-muted);
+  font: 500 clamp(13px,1.07vw,15px)/1.35 var(--portfolio-type);
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: clamp(10px,1.4vw,19px);
+}
+.wa-case-page.optical-site .case-label .case-number { font-size: .92em; }
+.wa-case-page.optical-site .case-lead {
+  margin-top: clamp(17px,2.15vw,34px) !important;
+  color: var(--portfolio-muted);
+  font-size: clamp(16px,1.45vw,23px);
+  letter-spacing: -.025em;
+  line-height: 1.45;
+}
+.wa-case-page.optical-site .case-hero .case-tags { margin-top: 15px !important; }
+.wa-case-page.optical-site .case-tags li { font-size: 12px; font-weight: 500; }
+.wa-case-page.optical-site .case-actions { margin-top: clamp(17px,2.3vw,34px); }
+.wa-case-page.optical-site .case-actions .case-site-button {
+  min-height: 46px;
+  padding-inline: 16px;
+  border: 1px solid var(--portfolio-highlight);
+  background: var(--portfolio-highlight);
+  color: var(--portfolio-ink);
+  font: 500 14px/1.2 var(--portfolio-type);
+}
+.wa-case-page.optical-site .case-actions .case-site-button:hover {
+  border-color: var(--portfolio-ink);
+  background: var(--portfolio-ink);
+  color: var(--portfolio-paper);
+}
+.wa-case-page.optical-site .case-text-link {
+  font: 500 14px/1.3 var(--portfolio-type);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.wa-case-page.optical-site :is(.case-text-link,.case-jump a):hover { text-decoration: underline; }
+.wa-case-page.optical-site .case-stage { border-color: var(--portfolio-line); background: var(--portfolio-paper) !important; }
+.wa-case-page.optical-site .case-stage .case-stage-inner {
+  aspect-ratio: 1.5;
+  padding: clamp(16px,3.7vw,67px);
+  background:
+    linear-gradient(to bottom,transparent 16%,#fff 96%),
+    repeating-linear-gradient(to bottom,transparent 0 38px,#e9eaed 38px 39px),
+    repeating-linear-gradient(to right,transparent 0 38px,#e9eaed 38px 39px),
+    #fafafb;
+}
+.wa-case-page.optical-site .case-browser { border-color: var(--portfolio-line); box-shadow: 0 12px 26px #161e2d12; }
+.wa-case-page.optical-site .case-stage figcaption { padding: 12px clamp(12px, 1.7vw,24px); color: var(--portfolio-muted); background: var(--portfolio-paper); }
+.wa-case-page.optical-site .case-stage figcaption i { background: var(--portfolio-highlight); }
+.wa-case-page.optical-site .case-jump {
+  border-color: var(--portfolio-line);
+  margin-top: clamp(24px,3.5vw,49px);
+  padding-block: 9px;
+  gap: 0 clamp(12px,2.55vw,35px);
+}
+.wa-case-page.optical-site .case-jump a { min-height: 39px; font-weight: 500; }
+.wa-case-page.optical-site :is(.case-section,.case-proof,.case-cta) {
+  margin-top: var(--portfolio-section-space);
+  padding-top: clamp(20px,3vw,43px);
+  border-top: 1px solid var(--portfolio-line);
+}
+.wa-case-page.optical-site .case-section-head { border-top: 0; padding-top: 0; }
+.wa-case-page.optical-site .case-feature-grid { border-color: var(--portfolio-line); }
+.wa-case-page.optical-site .case-feature { padding: clamp(15px,2.2vw,30px); }
+.wa-case-page.optical-site .case-feature-icon { margin-bottom: clamp(10px,1.45vw,20px); }
+.wa-case-page.optical-site .case-decision-panel { background: #f8f9fa; border-color: var(--portfolio-line); }
+.wa-case-page.optical-site .case-phone {
+  border-width: 5px;
+  border-radius: clamp(17px,2.65vw,30px) !important;
+  box-shadow: none;
+}
+.wa-case-page.optical-site .case-shot-image { background: #f2f3f5 !important; }
+.wa-case-page.optical-site .case-shot figcaption :is(h3,p) { text-wrap: pretty; }
+.wa-case-page.optical-site .case-related-grid { gap: clamp(14px,2.15vw,33px); }
+.wa-case-page.optical-site .case-related-card { border: 0; background: var(--portfolio-paper); }
+.wa-case-page.optical-site .case-related-card img { aspect-ratio: 1.62; filter: none; }
+.wa-case-page.optical-site .case-related-info { padding: 12px 0 0; border: 0; align-items: flex-start; }
+.wa-case-page.optical-site .case-related-info strong {
+  font-size: clamp(15px,1.45vw,22px);
+  font-weight: 500;
+  letter-spacing: -.034em;
+  hyphens: manual;
+  text-wrap: pretty;
+}
+.wa-case-page.optical-site .case-related-info .wa-icon { color: var(--portfolio-ink); }
+.wa-case-page.optical-site .case-proof .case-letter { filter: none; }
+.wa-case-page.optical-site .case-cta .form-block {
+  background: var(--portfolio-paper);
+  border: 0;
+  padding: 0;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(25px,4.5vw,68px);
+}
+.wa-case-page.optical-site .case-cta-art { display: none; }
+.wa-case-page.optical-site .case-cta .form-item_input { border-color: var(--portfolio-line); }
+.wa-case-page.optical-site .case-cta .case-cta-form .button {
+  background: var(--portfolio-highlight);
+  border-color: var(--portfolio-highlight);
+  color: var(--portfolio-ink);
+}
+.wa-case-page.optical-site .case-cta .case-cta-form .button:hover {
+  background: var(--portfolio-ink);
+  border-color: var(--portfolio-ink);
+  color: var(--portfolio-paper);
+}
+@media (min-width: 1000px) {
+  .wa-case-page.optical-site .case-actions .case-site-button { min-height: 56px; font-size: 16px; padding-inline: 20px; }
+  .wa-case-page.optical-site .case-actions .case-text-link { min-height: 54px; font-size: 16px; }
+}
+@media (max-width: 760px) {
+  .work-breadcrumbs,.wa-case-page.optical-site .case-breadcrumbs { margin-bottom: 24px; }
+  .optical-site .work-catalog .work-catalog-hero h1 { font-size: clamp(41px,10.3vw,74px); }
+  .wa-case-page.optical-site .case-wrap h1 { font-size: clamp(36px,8.65vw,64px); }
+  .wa-case-page.optical-site .case-wrap h2 { font-size: clamp(28px,6.3vw,42px); }
+  .wa-case-page.optical-site .case-hero { grid-template-columns: minmax(0,1fr); gap: 25px; }
+  .wa-case-page.optical-site .case-intro { display: block; }
+  .wa-case-page.optical-site .case-hero .case-stage { grid-row: auto; margin: 0; }
+  .wa-case-page.optical-site .case-cta .form-block { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 620px) {
+  .work-grid { grid-template-columns: minmax(0,1fr); gap: 34px; }
+  .work-entry-arrow { width: 26px; height: 26px; }
+  .work-entry-arrow svg { width: 17px; height: 17px; }
+  .wa-case-page.optical-site .case-related-grid { gap: 27px; }
+}
+@media (max-width: 540px) {
+  .wa-case-page.optical-site .case-feature-icon { margin-bottom: 0; }
+  .wa-case-page.optical-site .case-gallery-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-entry-arrow svg { transition: none; }
+}
+
+/* Atlas: catalogue masthead in Inter. */
+.optical-site .work-catalog,
+.wa-case-page.optical-site .case-main {
+  --portfolio-ink: #151611;
+  --portfolio-muted: #565750;
+  --portfolio-line: #deded8;
+}
+.optical-site.wa-edition .work-catalog .work-catalog-hero h1 {
+  color: var(--portfolio-ink);
+  font: 500 clamp(2rem,7.15vw,7.35rem)/1.04 var(--wa-type);
+  letter-spacing: -.052em;
+}
+.work-filters,.wa-case-page.optical-site .case-jump { position: relative; }
+.work-filters::before,.wa-case-page.optical-site .case-jump::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto 0;
+  width: 35px;
+  height: 2px;
+  background: linear-gradient(90deg,#151611 0 64%,#fff 64% 76%,#151611 76% 100%);
+  pointer-events: none;
+}
+@media(min-width:1000px) {
+  .work-catalog-hero {
+    display: grid;
+    grid-template-columns: minmax(0,2.08fr) minmax(0,1fr);
+    align-items: end;
+    gap: 0 clamp(30px,4vw,75px);
+  }
+  .work-catalog-hero .work-catalog-kicker { grid-column: 1/-1; }
+  .work-catalog-hero h1 + p { max-width: 29ch; margin: 0 0 .18em; }
+}
+@media(max-width:760px) {
+  .optical-site.wa-edition .work-catalog .work-catalog-hero h1 { font-size: clamp(2rem,10.2vw,4.625rem); }
+}

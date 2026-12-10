@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540" role="img" aria-labelledby="os-aa-title">
+<title id="os-aa-title">Дизайн — оптическая композиция Аа</title>
+<defs>
+ <linearGradient id="os-aa-paper" x2="0.86" y2="1"><stop stop-color="#f55c47" /><stop offset=".48" stop-color="#f0472c" /><stop offset="1" stop-color="#eb3e2c" /></linearGradient>
+ <linearGradient id="os-aa-ink" x2=".82" y2=".72"><stop stop-color="#211918" /><stop offset=".51" stop-color="#221817" /><stop offset="1" stop-color="#251615" /></linearGradient>
+ <path id="os-aa-A" d="M112 400 219 141H270L377 400H320L296 342H191L167 400ZM209 298H278L243.5 213Z" fill-rule="evenodd" />
+ <path id="os-aa-a" d="M394 252C408 219 438 205 482 205C534 205 566 230 566 280V354C566 362 570 364 577 364H585V400H558C539 400 527 391 523 377C510 394 488 404 461 404C422 404 393 384 393 348C393 304 428 294 476 290L516 287V278C516 255 503 246 480 246C459 246 446 253 439 267ZM518 319 480 322C457 324 443 329 443 347C443 360 453 368 471 368C498 368 518 352 518 329Z" fill-rule="evenodd" />
+ <pattern id="os-aa-stock" width="17" height="13" patternUnits="userSpaceOnUse"><path fill="#59211a" fill-opacity=".21" d="M2.1 4.1h.48v.48H2.1zm9.2-3.1h.5v.5h-.5zm3.6 8.4h.48v.48h-.48zM7.5 10h.42v.42h-.42z" /></pattern>
+</defs>
+<rect width="720" height="540" fill="url(#os-aa-paper)" />
+<rect width="720" height="540" fill="url(#os-aa-stock)" opacity=".40" />
+<g data-optical-layer="echo" fill="none" stroke="#3c1b19" stroke-width="1.05">
+ <g transform="translate(21.6 -16.0)" opacity="0.154"><use href="#os-aa-A" /><use href="#os-aa-a" /></g><g transform="translate(16.200000000000003 -12.0)" opacity="0.198"><use href="#os-aa-A" /><use href="#os-aa-a" /></g><g transform="translate(10.8 -8.0)" opacity="0.242"><use href="#os-aa-A" /><use href="#os-aa-a" /></g><g transform="translate(5.4 -4.0)" opacity="0.286"><use href="#os-aa-A" /><use href="#os-aa-a" /></g>
+</g>
+<g data-optical-layer="core">
+ <g fill="url(#os-aa-ink)"><use href="#os-aa-A" /><use href="#os-aa-a" /></g>
+ </g>
+</svg>

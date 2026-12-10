@@ -1,0 +1,176 @@
+/* Service pages follow the white homepage's rhythm and two-tone posters. */
+.wa-site.wa-service-page {
+  --svc-copy: #555c66;
+  --svc-rule: #dfe2e6;
+  --svc-space: clamp(58px, 7vw, 116px);
+  --svc-panel: #f2f3f5;
+}
+.wa-site.wa-service-page .main-inner { padding-top: clamp(36px, 4.7vw, 76px); }
+.optical-site.wa-service-page .top-screen.wa-art-hero {
+  width: min(1490px, calc(100% - 2 * var(--gutter, var(--wa-gutter, clamp(20px, 5.05vw, 99px)))));
+  max-width: none;
+  padding: 0;
+  margin: 0 auto var(--svc-space);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  gap: clamp(26px, 4vw, 80px);
+}
+.wa-service-page .wa-art-hero .top-screen_wrap.content-wrap { width: 100%; margin: 0; padding: 0; max-width: none; }
+.wa-site.wa-service-page .wa-art-hero .inner-title {
+  margin-bottom: clamp(20px, 2.8vw, 38px);
+  font-family: var(--wa-type, "Inter Home", Inter, sans-serif);
+  font-size: clamp(35px, 4.95vw, 82px);
+  font-weight: 600;
+  letter-spacing: -.071em;
+  line-height: 1.02;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.wa-site.wa-service-page .wa-art-hero[data-service-art="government"] .inner-title {
+  font-size: clamp(35px, 4.2vw, 69px);
+}
+.wa-service-page .wa-art-hero .description {
+  max-width: 55ch;
+  color: var(--svc-copy);
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.55;
+}
+.wa-service-page .wa-art-hero .description b { color: var(--op-ink, #111722); font-weight: 600; }
+.wa-service-page .wa-art-hero :is(.service-hero-art, .service-system-art) {
+  justify-self: end;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+.wa-service-page .wa-art-hero .service-hero-art { aspect-ratio: 4 / 3; background: #151515; }
+.wa-service-page .wa-art-hero .service-hero-art--signal { background: var(--op-lime, #caff32); }
+.optical-site.wa-service-page .wa-art-hero .service-hero-art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  position: static;
+  filter: none;
+}
+.optical-site.wa-service-page .wa-art-hero[data-service-art="government"] .service-hero-art > img { filter: grayscale(1); }
+.wa-service-page .wa-art-hero .service-system-art { position: relative; isolation: isolate; }
+.wa-service-page .service-system-art::before {
+  position: absolute;
+  z-index: -1;
+  inset: -13% -2%;
+  content: "";
+  background-image: linear-gradient(90deg, var(--svc-rule) 1px, transparent 1px), linear-gradient(var(--svc-rule) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 70%);
+  pointer-events: none;
+}
+.wa-service-page .service-system-art .opt-plate-img { filter: grayscale(1); }
+.optical-site.services-page .link-w-arrow-list { margin-top: 24px; border-color: var(--svc-rule); }
+.optical-site.services-page .link-w-arrow { min-height: 48px; font-size: 15px; }
+.optical-site.services-page .link-w-arrow:hover { background: var(--svc-panel); }
+.optical-site.services-page .link-w-arrow_arrow svg:last-child { position: static; inset: auto; transform: none; }
+
+.optical-site.services-page #services .i-service {
+  border-color: var(--svc-rule);
+  padding-block-start: clamp(17px, 2vw, 32px);
+}
+.optical-site.services-page #services .i-service_description {
+  color: var(--svc-copy);
+  font-size: clamp(16px, 1.45vw, 21px);
+  line-height: 1.55;
+}
+.services-page #services .service-poster-link { display: block; min-width: 0; color: var(--op-ink, #111722); }
+.services-page #services .svc-visual {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #151515;
+}
+.services-page #services .svc-card--accent .svc-visual { background: var(--op-lime, #caff32); }
+.services-page #services .svc-visual > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.services-page #services .service-poster-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding-block-start: clamp(10px, 1.3vw, 20px);
+}
+.services-page #services .service-poster-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(20px, 2.1vw, 34px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.services-page #services .service-poster-title > span { min-width: 0; }
+.services-page #services .service-poster-icon { display: block; width: 22px; height: 22px; flex: none; }
+.services-page #services .service-poster-title > .service-poster-icon { margin-top: .15em; }
+.services-page #services .service-poster-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--svc-rule);
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.services-page #services .service-poster-link:is(:hover, :focus-visible) .service-poster-arrow {
+  background: var(--op-lime, #caff32);
+  border-color: var(--op-lime, #caff32);
+}
+.services-page #services .service-poster-arrow > .service-poster-icon { width: 20px; height: 20px; }
+.wa-service-page .page_content > .content-wrap { gap: var(--svc-space); }
+.wa-site.wa-service-page .page_content > .content-wrap > :is(.section, .section-w-icons, .section-w-columns) {
+  padding-block-start: clamp(18px, 2.5vw, 38px);
+  border-block-start: 1px solid var(--svc-rule);
+}
+.optical-site.wa-site.wa-service-page .page_content .white-banner {
+  background: var(--svc-panel);
+  border: 0;
+  border-inline-start: 3px solid var(--op-lime, #caff32);
+  padding: clamp(22px, 3.1vw, 45px);
+}
+.wa-site.wa-service-page .page_content .white-banner > .title-sm {
+  width: auto;
+  max-width: 59ch;
+  margin: 0;
+  color: var(--op-ink, #111722);
+  font-size: clamp(19px, 2.15vw, 29px);
+  font-weight: 500;
+  letter-spacing: -.034em;
+  line-height: 1.35;
+}
+.optical-site.wa-service-page .i-price { border-color: var(--svc-rule); }
+.optical-site.wa-service-page .table-block { border-top-color: var(--svc-rule); }
+.optical-site.wa-service-page .table-block :is(tr, th, td) { border-color: var(--svc-rule); }
+@media (min-width: 1025px) {
+  .wa-site.services-page #services .service-poster-link { grid-area: art; }
+}
+@media (max-width: 1100px) {
+  .optical-site.wa-service-page .top-screen.wa-art-hero { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+  .wa-site.wa-service-page .wa-art-hero .top-screen_wrap.content-wrap { display: contents; }
+  .wa-site.wa-service-page .wa-art-hero .inner-title { margin: 0; }
+  .wa-service-page .wa-art-hero :is(.service-hero-art, .service-system-art) {
+    width: min(100%, 545px); justify-self: start;
+  }
+}
+@media (max-width: 768px) {
+  .wa-site.wa-service-page .main-inner { padding-top: 34px; }
+  .wa-site.wa-service-page .wa-art-hero .inner-title,
+  .wa-site.wa-service-page .wa-art-hero[data-service-art="government"] .inner-title {
+    font-size: clamp(30px, 8.35vw, 52px);
+  }
+  .wa-site.wa-service-page .wa-art-hero[data-service-art="government"] .inner-title {
+    font-size: clamp(27px, 7.4vw, 49px);
+  }
+  .wa-service-page .service-system-art::before { inset: -9% 0; background-size: 30px 30px; }
+  .optical-site.services-page .link-w-arrow-list { margin-top: 0; }
+  .services-page #services .service-poster-arrow { width: 34px; height: 34px; }
+}

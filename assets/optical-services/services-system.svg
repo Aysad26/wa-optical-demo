@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" fill="none">
+  <title>Модульная архитектура сайта</title>
+  <defs>
+    <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 8V0h8" stroke="#798172" stroke-width=".65" opacity=".54"/>
+    </pattern>
+    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M1 1h1v1H1zM3 3h1v1H3z" fill="#5d6754" opacity=".34"/>
+    </pattern>
+    <linearGradient id="screen-paper" x1="0" y1="0" x2="326" y2="197" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fcfcf8"/>
+      <stop offset=".64" stop-color="#f3f4ec"/>
+      <stop offset="1" stop-color="#e6eadf"/>
+    </linearGradient>
+    <clipPath id="cover">
+      <rect x="21" y="50" width="169" height="88"/>
+    </clipPath>
+    <rect id="plate" width="326" height="197"/>
+  </defs>
+
+  <g stroke="#929a89">
+    <path d="M55 68V44h24m562 0h24v24M55 472v24h24m562 0h24v-24" opacity=".68"/>
+    <path d="M76 96h568M76 442h568M360 74v388" stroke-width=".75" stroke-dasharray="2 7" opacity=".29"/>
+    <path d="M105 92v8m85-8v8m85-8v8m85-8v8m85-8v8m85-8v8m85-8v8M105 438v8m85-8v8m85-8v8m85-8v8m85-8v8m85-8v8m85-8v8" opacity=".34"/>
+  </g>
+
+  <!-- Connected modules sit outside the planes, visible at card scale. -->
+  <g stroke="#74806c" stroke-width="1.1">
+    <path d="M222 326h-54v58h-44M315 402h-81v64h-59M508 225h51v-69h47M542 325h48v55h38"/>
+    <rect x="76" y="365" width="48" height="38"/>
+    <rect x="129" y="447" width="46" height="38"/>
+    <rect x="606" y="137" width="43" height="38"/>
+    <rect x="628" y="360" width="28" height="40"/>
+  </g>
+  <g fill="#64705b">
+    <path d="M87 375h15v2H87zm0 6h26v2H87zm0 6h19v2H87zm52 70h23v2h-23zm0 6h14v2h-14zm0 6h17v2h-17zm477-322h22v2h-22zm0 6h14v2h-14zm0 6h19v2h-19zm21 212h10v2h-10zm0 6h10v2h-10zm0 6h6v2h-6z"/>
+  </g>
+
+  <!-- Three open interface layers share the projection used in the line illustrations. -->
+  <g transform="matrix(1 -.27 .45 .84 141 259)">
+    <use href="#plate" fill="#cad2c0" fill-opacity=".40" stroke="#697662" stroke-width="1.45"/>
+    <use href="#plate" fill="url(#mesh)" opacity=".64"/>
+    <g stroke="#6d7965" stroke-width="1.05">
+      <path d="M33 104h58v35h63v-52h76v-34h66M155 139h71v21h55"/>
+      <rect x="24" y="95" width="18" height="18" fill="#dfe4d6"/>
+      <rect x="145" y="78" width="18" height="18" fill="#dfe4d6"/>
+      <rect x="271" y="151" width="18" height="18" fill="#dfe4d6"/>
+    </g>
+  </g>
+  <g stroke="#7b8872" opacity=".62" stroke-dasharray="2 4">
+    <path d="M141 189v70m326-158v70m88 95v70M230 354v70"/>
+  </g>
+  <g transform="matrix(1 -.27 .45 .84 141 222)">
+    <use href="#plate" fill="#e6eadf" fill-opacity=".83" stroke="#79856f" stroke-width="1.15"/>
+    <use href="#plate" fill="url(#mesh)" opacity=".54"/>
+    <path d="M22 53h64m-64 22h102m15 78h163m-70-89h55v51h-55z" stroke="#75826d" opacity=".75"/>
+  </g>
+
+  <!-- The upper plane reads as a modular website layout without a device frame. -->
+  <g transform="matrix(1 -.27 .45 .84 141 185)">
+    <use href="#plate" fill="url(#screen-paper)" stroke="#373e32" stroke-width="1.65"/>
+    <path d="M0 32h326" stroke="#78836e" stroke-width="1"/>
+    <path d="M21 16h73m145 0h16m10 0h16m10 0h14" stroke="#384134" stroke-width="2"/>
+    <rect x="21" y="50" width="169" height="88" fill="#252b21"/>
+    <rect x="21" y="50" width="169" height="88" fill="url(#grain)"/>
+    <g clip-path="url(#cover)" stroke="#e1e7d7" opacity=".91">
+      <path d="M13 126 74 61l38 34 33-30 54 62m-186 4 67-63 34 31 32-28 53 60m-184 5 70-62 32 30 30-27 53 59m-175 5 65-58 30 27 29-26 52 57" stroke-width=".85"/>
+      <path d="M67 73v66m43-37v37m38-60v60" stroke-width=".65" opacity=".56"/>
+    </g>
+    <g stroke="#75816c" stroke-width=".95">
+      <rect x="207" y="50" width="98" height="39"/>
+      <rect x="207" y="99" width="98" height="39"/>
+      <rect x="21" y="153" width="83" height="23"/>
+      <rect x="116" y="153" width="83" height="23"/>
+      <rect x="211" y="153" width="94" height="23"/>
+    </g>
+    <g stroke="#4c5846" stroke-width="1.5">
+      <path d="M221 64h47m-47 9h66m-66 39h41m-41 9h56M32 165h59m37 0h55m40 0h68"/>
+    </g>
+    <rect x="21" y="50" width="169" height="88" stroke="#9cba36" stroke-width="1.55"/>
+    <path d="M21 50h12M21 50v12m169 76v-12m0 12h-12" stroke="#caff32" stroke-width="2.5"/>
+  </g>
+
+  <g stroke="#70863c" stroke-width="1.55">
+    <path d="M223 294h-60v-73h-58m445 81h45v78h33"/>
+    <path d="M354 377v47h76" opacity=".77"/>
+    <rect x="92" y="214" width="13" height="13" fill="#caff32"/>
+    <rect x="430" y="417" width="13" height="13" fill="#caff32"/>
+  </g>
+  <g fill="#caff32" stroke="#70863c" stroke-width=".85">
+    <rect x="219" y="290" width="8" height="8"/>
+    <rect x="546" y="298" width="8" height="8"/>
+  </g>
+</svg>

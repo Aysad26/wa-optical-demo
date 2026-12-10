@@ -1,0 +1,47 @@
+/* The gallery is the color surface. Controls use paper, ink and silver. */
+:root,body.atlas-home,body.optical-site.wa-edition,body.wa-study-page{
+ --matter-ink:#18191b;--matter-graphite:#3c3e42;--matter-paper:#fff;
+ --matter-silver:#dcdde0;--signal:var(--matter-silver);--signal-hover:#c8cace;
+ --signal-ink:#393b3e;--accent:#383a3c;--accent-hover:#161719;
+ --op-lime:var(--matter-silver);--study-lime:var(--matter-silver);--study-lime-hover:#c8cace
+}
+::selection,body.optical-site.wa-edition ::selection{color:white;background:#414348}
+.site-head a[aria-current]{text-decoration-color:#66676b}
+.site-head a:hover,.site-foot a:hover{color:#424448}
+.site-head .desktop-nav a:hover,.site-foot .foot-email:hover{text-decoration:underline;text-underline-offset:.28em}
+body.atlas-home :focus-visible,body.wa-study-page :focus-visible{outline-color:#333539}
+body.atlas-home .primary,
+body.optical-site.wa-edition.wa-site :is(.button.button-primary,.top-screen-link,.case-site-button),
+body.optical-site.wa-edition.wa-site .button.button-primary[data-cta="primary"],
+body.wa-study-page :is(.study-button,.intro .quiet,.guide-system .study-button,.download,.buttons a:first-child,.study-sheet-link){
+ background:var(--matter-ink);color:white;border-color:var(--matter-ink);border-radius:0
+}
+body.atlas-home .primary:hover,
+body.optical-site.wa-edition.wa-site :is(.button.button-primary,.top-screen-link,.case-site-button):hover,
+body.optical-site.wa-edition.wa-site .button.button-primary[data-cta="primary"]:hover,
+body.wa-study-page :is(.study-button,.intro .quiet,.guide-system .study-button,.download,.buttons a:first-child,.study-sheet-link):hover{
+ background:var(--matter-graphite);border-color:var(--matter-graphite);color:white
+}
+body.optical-site.wa-edition.wa-site .button[data-tone="secondary"]{background:white;border-color:#a2a3a5;color:var(--matter-ink)}
+body.optical-site.wa-edition.wa-site .button[data-tone="secondary"]:hover{background:#efeff0;border-color:#747579;color:var(--matter-ink)}
+body.atlas-home .enquiry .primary{background:white;color:var(--matter-ink);border-color:white}
+body.atlas-home .enquiry .primary:hover{background:#dcdde0;color:var(--matter-ink);border-color:#dcdde0}
+body.atlas-home .enquiry :focus-visible{outline-color:white}
+body.wa-study-graphics .atlas-spec-play:is(:hover,:focus-visible){background:var(--matter-ink);color:white;border-color:var(--matter-ink)}
+/* Flat underlying paper even when image decoding is deferred. */
+#services [data-svc-motion] .svc-visual,.wa-study-graphics [data-svc-motion] .spec-image{background-color:#edecea}
+#services [data-svc-motion="design"] .svc-visual,.wa-study-graphics [data-svc-motion="design"] .spec-image{background-color:#f0472c}
+#services [data-svc-motion="support"] .svc-visual,.wa-study-graphics [data-svc-motion="support"] .spec-image{background-color:#c2b9ef}
+#services .svc-card .svc-visual img[src*="/material-studies/"],
+.optical-site.wa-site .i-service .svc-visual img[src*="/material-studies/"],
+.wa-study-guide .guide-posters img[src*="/material-studies/"],
+.wa-study-graphics .atlas-spec .spec-image img[src*="/material-studies/"]{filter:none}
+.wa-study-guide .swatches i:nth-child(1){background:#fff}
+.wa-study-guide .swatches i:nth-child(2){background:#191a1d}
+.wa-study-guide .swatches i:nth-child(3){background:#2843ee}
+.wa-study-guide .swatches i:nth-child(4){background:#f0472c}
+.wa-study-guide .swatches i:nth-child(5){background:#b8a9ec}
+/* The still and the inline SVG use identical framing, including at first paint. */
+.wa-study-graphics .atlas-spec .spec-image>img[src*="/material-studies/"],
+.wa-service-page .wa-art-hero [data-kinetic-detail] .svc-visual>img[src*="/material-studies/"],
+.wa-site.services-page .i-service .svc-visual>img[src*="/material-studies/"]{width:100%;height:100%;object-fit:cover}

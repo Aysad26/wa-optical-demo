@@ -1,0 +1,112 @@
+/* Final-pass rhythm for the Optical home, services index and portfolio. */
+.hero-scene-note { display: none; }
+.site-head .mobile-menu summary:focus-visible {
+  outline: 2px solid #18191b;
+  outline-offset: 3px;
+}
+.optical-site .work-filters .filter_item.active {
+  border-color: #676a6e;
+}
+
+@media (max-width: 760px) {
+  .site-head .mobile-menu summary { width: 48px; height: 48px; }
+  .site-head .mobile-menu nav a { min-height: 48px; }
+  .site-head .mobile-menu nav a[aria-current] { font-weight: 600; }
+
+  .atlas-home .hero { row-gap: 16px; padding-block-end: 26px; }
+  .atlas-home .hero h1 { line-height: 1.035; }
+  .atlas-home .hero-lead { line-height: 1.47; }
+  .atlas-home .hero-actions { column-gap: 12px; row-gap: 6px; }
+  .atlas-home .hero-actions :is(.primary, .text-link) {
+    min-height: 46px;
+    font-size: 14px;
+  }
+  .atlas-home .hero-scene {
+    width: min(100%, 510px);
+    margin-inline: auto;
+  }
+  .atlas-home .hero-scene .wa17-stage { aspect-ratio: 1.52; }
+  .atlas-home .hero-actions .text-link {
+    text-decoration: underline;
+    text-decoration-color: #777a7e;
+    text-underline-offset: .26em;
+  }
+
+  /* Phone readers get the proposition before the transparent plate. */
+  .optical-site.wa-site.services-page .top-screen.wa-art-hero { row-gap: 16px; }
+  .optical-site.wa-site.services-page .wa-art-hero .inner-title {
+    font-size: clamp(32px, 8.8vw, 55px);
+  }
+  .optical-site.wa-site.services-page .wa-art-hero .description {
+    grid-row: 3;
+    max-width: 44ch;
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+  .optical-site.wa-site.services-page .wa-art-hero .atlas-directory--open {
+    grid-row: 4;
+    width: min(100%, 285px);
+    justify-self: center;
+  }
+  .optical-site.wa-site.services-page .wa-art-hero .link-w-arrow {
+    min-height: 48px;
+    letter-spacing: -.015em;
+  }
+
+  .work-breadcrumbs { margin-bottom: 20px; }
+  .work-catalog-hero { margin-bottom: 24px; }
+  .work-catalog-hero .work-catalog-kicker { margin-bottom: 9px; }
+  .work-catalog-hero h1 + p { max-width: 33ch; text-wrap: pretty; }
+  .work-filters { padding-top: 12px; margin-bottom: 22px; }
+  .work-entry-caption p { font-size: max(.8125rem, 1.08vw); }
+}
+
+@media (min-width: 375px) and (max-width: 760px) {
+  .atlas-home .hero-actions { flex-wrap: nowrap; column-gap: 10px; }
+  .atlas-home .hero-actions :is(.primary, .text-link) {
+    gap: 6px;
+    font-size: clamp(13px, 3.5vw, 14px);
+    white-space: nowrap;
+  }
+  .atlas-home .hero-actions .primary { padding-inline: 9px; }
+  .atlas-home .hero-actions :is(.primary, .text-link) svg { width: 16px; height: 16px; }
+}
+@media (max-width: 374px) {
+  .atlas-home .hero-actions { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 440px) {
+  .optical-site .work-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
+  }
+  .optical-site .work-filters .filter_item {
+    justify-content: center;
+    padding-inline: 8px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 760px) and (hover: none) and (prefers-reduced-motion: no-preference) {
+  .atlas-home .hero-scene:has([data-wa17-mode="loop"][data-wa17-ready]) .hero-scene-note {
+    display: block;
+    margin: 3px 0 0;
+    text-align: right;
+    font: 500 .75rem/1.35 var(--wa-type);
+    color: var(--muted);
+  }
+  .atlas-home .hero-scene:not(:has([data-wa17-paused])) .hero-scene-note span:last-child,
+  .atlas-home .hero-scene:has([data-wa17-paused]) .hero-scene-note span:first-child { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, :root :is(.atlas-home, .optical-site) { scroll-behavior: auto !important; }
+  .site-head .header-action:hover svg,
+  .atlas-home .hero-actions a:hover svg,
+  .optical-site .wa-art-hero .link-w-arrow:is(:hover, :focus-visible) svg,
+  .optical-site .work-entry-link:is(:hover, :focus-visible) .work-entry-arrow svg {
+    transform: none;
+  }
+}

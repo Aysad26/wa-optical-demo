@@ -1,0 +1,22 @@
+/* A set of transparent engraved printing plates. Each visual is complete without JS. */
+.wa-site .opt-art-window{position:relative;display:block;isolation:isolate;pointer-events:none;aspect-ratio:640/390;width:100%;min-width:0;overflow:visible;line-height:0}
+.wa-site .opt-art-window > .opt-strip{position:absolute;inset:0;display:block;will-change:auto;pointer-events:none}
+.wa-site .opt-art-window > .opt-strip:nth-child(1){clip-path:inset(0 0 60.9% 0);--offset:10px}
+.wa-site .opt-art-window > .opt-strip:nth-child(2){clip-path:inset(39% 0 41.9% 0);--offset:-17px}
+.wa-site .opt-art-window > .opt-strip:nth-child(3){clip-path:inset(58% 0 0 0);--offset:7px}
+.wa-site .opt-art-window img.opt-plate-img{display:block!important;opacity:1;visibility:visible;inset:0;position:absolute;margin:0;object-fit:contain;object-position:center;max-width:100%;height:100%;width:100%;transform:none;filter:none}
+.wa-site .opt-service-plate{display:flex;position:relative;flex-direction:column;justify-content:space-between;align-items:flex-start;overflow:hidden;isolation:isolate;min-width:0;min-height:0;height:auto;aspect-ratio:auto;border-radius:0;padding:clamp(19px,2.3vw,36px);background-color:#e9eae4;background-image:none;color:#161719}
+.wa-site .opt-service-plate .service-card_title{order:-1;position:static;width:auto;max-width:100%;margin:0;align-self:flex-start;text-align:left;color:inherit;transform:none;z-index:1}
+.wa-site .opt-service-plate .opt-art-window{width:calc(100% + 12px);align-self:center;max-width:850px;margin:clamp(12px,1.6vw,30px) 0 0;flex:none}
+.wa-site .opt-service-plate::before{content:none}
+.wa-site .opt-art-hero .opt-art-window{width:100%}
+.wa-site .s-bitrix_img img.opt-plate-static{display:block;position:static;object-fit:contain;object-position:center;width:100%;height:auto;max-height:400px;aspect-ratio:640/390;transform:none}
+.wa-site .s-bitrix_brand img,.wa-site .form-block_img.opt-plate-static ~ .s-bitrix_brand img{filter:grayscale(1)}
+.wa-site .form-block_img.opt-plate-static{object-fit:contain;pointer-events:none}
+@media(min-width:1025px){.wa-site.services-page .i-services .i-service>.opt-service-plate{grid-area:art;min-height:0}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.wa-site .opt-service-plate:is(:hover,:focus-visible) .opt-strip{animation:opt-register-pass 750ms cubic-bezier(.22,.64,.22,1) both}}
+@media(prefers-reduced-motion:no-preference){.wa-site .opt-art-hero .opt-strip{animation:opt-register-land 1s cubic-bezier(.17,.73,.21,1) both}}
+@keyframes opt-register-pass{0%,100%{transform:translateX(0)}38%{transform:translateX(var(--offset))}}
+@keyframes opt-register-land{from{transform:translateX(var(--offset))}to{transform:translateX(0)}}
+@media(max-width:1024px){.wa-site.services-page .i-service>.opt-service-plate{order:-1;width:100%}}
+@media(max-width:620px){.wa-site .opt-service-plate{padding:21px}.wa-site .opt-service-plate .opt-art-window{margin-top:8px;max-width:470px}.wa-site .s-bitrix_img img.opt-plate-static{max-height:210px}}

@@ -1,0 +1,146 @@
+/* The inline artwork and its fallback share a crop. Only the illustration moves. */
+.wa-site #services .i-service .svc-visual>img[src*="/optical-services/"],
+.wa-service-page .wa-art-hero [data-kinetic-detail] .svc-visual>img[src*="/optical-services/"],
+.wa-study-graphics .atlas-spec .spec-image>img[src*="/optical-services/"]{width:100%;height:100%;object-fit:cover;filter:none}
+.wa-study-guide .guide-posters img[src*="/optical-services/"]{filter:none}
+.atlas-home #services [data-svc-motion="support"] .svc-visual,
+.wa-study-graphics [data-svc-motion="support"] .spec-image{background:#c2b9ef}
+.svc-motion-art [data-optical-layer]{transform-box:view-box;transform-origin:50% 50%}
+
+@media(prefers-reduced-motion:no-preference){
+ [data-svc-active] .svc-motion-art [data-optical-layer]{
+   animation-duration:2.85s;
+   animation-timing-function:cubic-bezier(.24,.66,.28,1);
+   animation-fill-mode:both
+ }
+ /* Support: the surfaces converge; the stipple answers from the point of contact. */
+ [data-svc-motion="support"][data-svc-active] [data-optical-layer="left"]{animation-name:contact-left}
+ [data-svc-motion="support"][data-svc-active] [data-optical-layer="right"]{animation-name:contact-right}
+ [data-svc-motion="support"][data-svc-active] [data-optical-layer="echo"]{animation-name:contact-register}
+ [data-svc-motion="support"][data-svc-active] [data-optical-layer="debris"]{animation-name:contact-points}
+ [data-svc-motion="support"][data-svc-active] [data-optical-layer="scan"]{animation-name:contact-ink}
+ @keyframes contact-left{
+   0%,100%{translate:0 0}
+   20%{translate:-1.8% -.5%}
+   48%,60%{translate:1.65% .4%}
+   72%{translate:.8% .2%}
+ }
+ @keyframes contact-right{
+   0%,100%{translate:0 0}
+   20%{translate:2% .6%}
+   48%,60%{translate:-1.65% -.4%}
+   72%{translate:-.8% -.2%}
+ }
+ @keyframes contact-register{
+   0%,100%{translate:0 0;opacity:1}
+   20%{translate:2% 0;opacity:.7}
+   50%,63%{translate:-1% 0;opacity:1}
+   75%{translate:2.5% .3%;opacity:.72}
+ }
+ @keyframes contact-points{
+   0%,100%{scale:1;opacity:1}
+   30%{scale:.93;opacity:.45}
+   49%{scale:.97;opacity:1}
+   65%,76%{scale:1.08;opacity:.88}
+ }
+ @keyframes contact-ink{
+   0%,100%{opacity:1}
+   20%{opacity:.35}
+   49%,65%{opacity:1}
+ }
+ /* Government: the elevation is traced over the original drafting grid. */
+ [data-svc-motion="gov"][data-svc-active] .gov-draft-grid{animation:gov-grid-register 2.65s ease-in-out both}
+ [data-svc-motion="gov"][data-svc-active] .gov-draft-ink{animation:gov-trace-elevation 2.26s .12s cubic-bezier(.24,.65,.3,1) both}
+ [data-svc-motion="gov"][data-svc-active] .gov-draft-column{animation-delay:.29s}
+ [data-svc-motion="gov"][data-svc-active] .gov-draft-roof{animation-delay:.46s}
+ [data-svc-motion="gov"][data-svc-active] .gov-draft-lock{animation:gov-survey-marks 1.6s .75s ease-out both}
+ @keyframes gov-grid-register{
+   0%,100%{opacity:0}
+   26%,58%{opacity:.75}
+ }
+ @keyframes gov-trace-elevation{
+   0%{opacity:0;stroke-dashoffset:1}
+   13%{opacity:.95}
+   55%,73%{opacity:.9;stroke-dashoffset:0}
+   100%{opacity:0;stroke-dashoffset:0}
+ }
+ @keyframes gov-survey-marks{
+   0%,100%{opacity:0}
+   31%,57%{opacity:.85}
+ }
+ /* Bitrix24: an impulse follows the original diagram into its centre. */
+ [data-svc-motion="crm"][data-svc-active] .crm-traces{opacity:1}
+ [data-svc-motion="crm"][data-svc-active] .crm-traces path{
+   animation:crm-signal 1.18s .15s cubic-bezier(.3,.15,.62,1) both
+ }
+ [data-svc-motion="crm"][data-svc-active] .crm-traces path:nth-child(2){animation-delay:.31s}
+ [data-svc-motion="crm"][data-svc-active] .crm-traces path:nth-child(3){animation-delay:.41s}
+ [data-svc-motion="crm"][data-svc-active] .crm-traces path:nth-child(4){animation-delay:.52s}
+ [data-svc-motion="crm"][data-svc-active] .crm-trace-core{animation:crm-register 1.05s 1.08s ease-out both}
+ @keyframes crm-signal{
+   from{stroke-dashoffset:26}
+   to{stroke-dashoffset:-126}
+ }
+ @keyframes crm-register{
+   0%,100%{opacity:0}
+   31%{opacity:.8}
+ }
+}
+
+#services [data-svc-motion="gov"] .svc-visual,
+.wa-study-graphics [data-svc-motion="gov"] .spec-image{background:#dceaf8}
+
+#services [data-svc-motion="crm"] .svc-visual,
+.wa-study-graphics [data-svc-motion="crm"] .spec-image,
+#services [data-svc-motion="development"] .svc-visual,
+.wa-study-graphics [data-svc-motion="development"] .spec-image{background:#141612}
+.wa-site.wa-service-page .wa-art-hero [data-kinetic-detail][data-svc-motion="development"] .svc-visual{background:#141612}
+
+@media(prefers-reduced-motion:no-preference){
+ /* Design: an impression slides sideways while the two main letterforms stay registered. */
+ [data-svc-motion="design"][data-svc-active] [data-optical-layer="core"]{animation-name:letters-impression}
+ [data-svc-motion="design"][data-svc-active] [data-optical-layer="echo"]{animation-name:letters-echo}
+ [data-svc-motion="design"][data-svc-active] [data-optical-layer="scan"]{animation-name:letters-slice}
+ [data-svc-motion="design"][data-svc-active] [data-optical-layer="debris"]{animation-name:letters-dust}
+ @keyframes letters-impression{
+   0%,100%{translate:0 0}
+   31%,59%{translate:-.75% 0}
+ }
+ @keyframes letters-echo{
+   0%,100%{translate:0 0}
+   30%{translate:-2% 0}
+   57%,72%{translate:2.9% -.6%}
+ }
+ @keyframes letters-slice{
+   0%,100%{translate:0 0}
+   28%{translate:-3.7% 0}
+   47%,61%{translate:4.4% 0}
+   73%{translate:-1.1% 0}
+ }
+ @keyframes letters-dust{
+   0%,100%{translate:0 0}
+   42%,65%{translate:4.9% .75%}
+ }
+
+ /* Development: the existing four shell sections open along their common axis. */
+ [data-svc-motion="development"][data-svc-active] [data-optical-layer^="outer-"]{animation-name:sphere-outer}
+ [data-svc-motion="development"][data-svc-active] [data-optical-layer^="inner-"]{animation-name:sphere-inner}
+ [data-svc-motion="development"] :is([data-optical-layer="outer-left"],[data-optical-layer="inner-left"]){--sphere-direction:-1}
+ [data-svc-motion="development"] :is([data-optical-layer="outer-right"],[data-optical-layer="inner-right"]){--sphere-direction:1}
+ [data-svc-motion="development"][data-svc-active] [data-optical-layer="core"]{animation-name:sphere-core;transform-origin:50% 48%}
+ @keyframes sphere-outer{
+   0%,100%{translate:0 0}
+   19%{translate:calc(var(--sphere-direction) * -1.6%) 0}
+   46%,61%{translate:calc(var(--sphere-direction) * 4.1%) 0}
+ }
+ @keyframes sphere-inner{
+   0%,100%{translate:0 0}
+   20%{translate:calc(var(--sphere-direction) * -.9%) 0}
+   49%,64%{translate:calc(var(--sphere-direction) * 2%) 0}
+ }
+ @keyframes sphere-core{
+   0%,100%{scale:1}
+   20%{scale:.96}
+   47%,65%{scale:1.10}
+ }
+}

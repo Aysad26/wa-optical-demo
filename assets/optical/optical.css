@@ -1,0 +1,261 @@
+/* OPTICAL — exhibition print / an edition of Веб Анатомия.
+   Every coloured specimen belongs to a client's work; the interface has one signal. */
+:root {
+  --op-paper:#f3f3ef;--op-ink:#171817;--op-lime:#d2f238;--op-panel:#e8e8e1;
+  --op-faint:#d5d6cc;--op-rule:#bfc1b6;--op-muted:#53554f;
+  --op-mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+body.optical-site{
+  --black:var(--op-ink);--blue:var(--op-ink);--green:var(--op-lime);--white:#fff;
+  --wa-canvas:var(--op-paper);--wa-panel-surface:var(--op-panel);--wa-panel-outline:var(--op-rule);--wa-panel-hover:var(--op-faint);
+  --home-navy:var(--op-ink);--home-ink-blue:var(--op-ink);--home-muted:var(--op-muted);--home-line:var(--op-rule);
+  --wa-action-blue:var(--op-ink);--wa-action-blue-hover:#33352d;--wa-control-radius:0;
+  --home-soft-blue:var(--op-faint);--service-copy:var(--op-muted);--wa-digits-ink:#5a5c55;
+  --wa-gutter:clamp(20px,4.4vw,72px);--home-gutter:var(--wa-gutter);
+  --op-block:clamp(48px,6.5vw,104px);--home-section-space:var(--op-block);--wa-section-space:var(--op-block);
+  color:var(--op-ink);background:var(--op-paper);font-family:"Inter Home",Inter,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.optical-site *, .optical-site *::before,.optical-site *::after{border-radius:0!important}
+.optical-site ::selection{background:var(--op-lime);color:var(--op-ink)}
+.optical-site :is(a,button,input,textarea,select,[tabindex]):focus-visible{
+  outline:2px solid var(--op-ink)!important;outline-offset:3px;box-shadow:0 0 0 4px var(--op-lime)!important
+}
+.optical-site .content-wrap,.optical-site .top-screen.wa-art-hero{max-width:1600px}
+.optical-site .header{background:var(--op-paper);padding:0}
+.optical-site .header_wrap{min-height:clamp(68px,6.4vw,91px);position:relative;}
+.optical-site .header_wrap::after{content:"";position:absolute;left:var(--wa-gutter);right:var(--wa-gutter);bottom:0;border-bottom:1px solid var(--op-rule)}
+.optical-site .header .logo{width:clamp(160px,16vw,224px);flex:none;}
+.optical-site .header .logo img{display:block;width:100%;height:auto;}
+.optical-site .header_left{gap:clamp(20px,2.6vw,40px)}
+.optical-site .nav{gap:clamp(18px,2.5vw,42px)}
+.optical-site .nav_link{font:600 12px/1.3 var(--op-mono);letter-spacing:.045em;text-transform:uppercase}
+.optical-site .nav_link[aria-current]{box-shadow:0 2px 0 var(--op-ink)}
+.optical-site .header .button[data-cta="primary"]{min-height:42px;padding:10px 17px;font-size:14px}
+.optical-site .nav-button{border:0}
+.optical-site .nav-button_line{background:var(--op-ink)}
+.optical-site.wa-site :is(.button,.top-screen-link,.tabs-head_button,.case-site-button){
+  background:var(--op-ink);color:#fff;border:1px solid var(--op-ink);box-shadow:none;
+  font-family:"Inter Home",Inter,Arial,sans-serif;font-weight:600;letter-spacing:-.015em;text-transform:none;
+  transition:background-color .18s,color .18s,transform .18s;max-width:100%;min-height:44px;
+}
+.optical-site.wa-site :is(.button.button-outline,.button[data-tone="secondary"],.tabs-head_button:not(.active)){background:transparent;color:var(--op-ink);border-color:var(--op-rule)}
+.optical-site.wa-site .button.button-primary[data-cta="primary"]{background:var(--op-lime);border-color:var(--op-lime);color:var(--op-ink);box-shadow:none}
+.optical-site.wa-site :is(.button,.top-screen-link,.tabs-head_button,.case-site-button):hover{background:var(--op-ink);border-color:var(--op-ink);color:white;transform:none}
+.optical-site.wa-site :is(.button.button-primary,.case-site-button):hover{background:var(--op-lime);border-color:var(--op-lime);color:var(--op-ink)}
+.optical-site.wa-site .button.button-primary[data-cta="primary"]:hover{background:var(--op-ink);border-color:var(--op-ink);color:var(--op-paper)}
+.optical-site :is(.title,.title-sm,.subtitle,.inner-title,.case-wrap h1,.case-wrap h2){
+  font-family:Bounded,Arial,sans-serif;letter-spacing:-.055em;text-transform:uppercase;
+  line-height:1.02;text-align:left;overflow-wrap:break-word;text-wrap:balance;
+}
+.optical-site .inner-title{font-size:clamp(34px,4.65vw,76px)}
+.optical-site .wa-art-hero .inner-title{font-size:clamp(30px,3.7vw,61px)}
+.optical-site :is(.title,.title-sm,.subtitle){font-size:clamp(27px,3.7vw,59px)}
+.optical-site :is(.home-services-section .title-sm,.s-bitrix_title){
+  max-width:24ch!important;margin-inline:0;line-height:1.05;text-align:left;letter-spacing:-.05em;
+}
+.optical-site .home-services-section .title-sm{font-size:clamp(27px,3.7vw,59px)}
+.optical-site .main > .section,.optical-site .main > .section-form {padding-block:var(--op-block)}
+.optical-site .main > .section + .section:not(.section-works){padding-top:clamp(16px,2.1vw,34px)}
+.optical-site .op-register{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding-top:9px;margin-bottom:clamp(18px,2vw,32px);border-top:1px solid currentColor;
+  color:var(--op-ink);font:600 10px/1.3 var(--op-mono);text-transform:uppercase;letter-spacing:.1em;
+}
+.optical-site .op-register span{display:flex;align-items:center;gap:9px}
+.optical-site .op-register i{display:inline-block;width:8px;height:8px;background:currentColor;}
+.optical-site .op-register b{font-weight:500}
+.optical-site .s-bitrix,.optical-site .slider-bitrix{box-shadow:none;background:var(--op-panel)}
+.optical-site .s-bitrix{height:auto;min-height:clamp(315px,29vw,440px);border:0;padding:clamp(35px,4.7vw,76px) clamp(52px,6.4vw,105px);}
+.optical-site .s-bitrix_brand img{filter:grayscale(1);mix-blend-mode:multiply}
+.optical-site .s-bitrix_title{font-size:clamp(21px,2.65vw,40px)}
+.optical-site .s-bitrix_description{font-size:clamp(15px,1.18vw,18px);line-height:1.5;max-width:54ch;color:var(--op-muted)}
+.optical-site .slider-bitrix .slider-button{width:38px;height:38px;background:transparent;box-shadow:none;border:1px solid var(--op-rule);color:var(--op-ink)}
+.optical-site .slider-bitrix .slider-button:hover{color:var(--op-ink);background:var(--op-lime)}
+.optical-site :is(.slider-pagination,.slider-bitrix_pagination) .swiper-pagination-bullet{width:24px;height:4px;background:var(--op-rule);opacity:1;}
+.optical-site :is(.slider-pagination,.slider-bitrix_pagination) .swiper-pagination-bullet-active{background:var(--op-ink)}
+.optical-site .slider-bitrix .swiper-pagination-bullet-active::after{background:var(--op-ink)}
+.optical-site .services{gap:clamp(10px,1.4vw,22px)}
+.optical-site .service-card,.optical-site .services .service-card,.optical-site .i-service .service-card{
+  background:var(--op-panel);color:var(--op-ink);box-shadow:none;border:1px solid var(--op-rule)
+}
+.optical-site .services .service-card::before,.optical-site .i-service .service-card::before{content:none}
+.optical-site .services .service-card_title,.optical-site .i-service .service-card_title{
+  color:var(--op-ink);text-shadow:none;text-transform:none;letter-spacing:-.05em;font-size:clamp(19px,1.62vw,28px);
+  line-height:1.13;text-wrap:pretty;max-width:25ch
+}
+.optical-site .service-card:hover,.optical-site .services .service-card:hover{border-color:var(--op-ink)}
+.optical-site .home-facts{--facts-gap:0;margin:0 0 var(--op-block);padding:0;}
+.optical-site .marquee_frame{width:100%;max-width:none;padding-inline:0}
+.optical-site .marquee_viewport{padding:0;background:var(--op-ink);color:white;mask-image:none!important;}
+.optical-site .home-facts .marquee_fact{
+  background:transparent;color:var(--op-paper);border:0;border-right:1px solid #575851;min-height:clamp(82px,8.2vw,125px);
+  padding:15px clamp(24px,3.5vw,58px);font-weight:500
+}
+.optical-site .marquee_number{color:var(--op-paper);font-size:clamp(30px,3.6vw,57px)}
+.optical-site .marquee_caption{font-size:clamp(13px,1.04vw,17px)}
+.optical-site .home-facts .marquee_cycle{gap:0;padding-inline-end:0}
+.optical-site .section-works {border:0;background:transparent;margin:0;overflow:visible}
+.optical-site .works_header{align-items:end}
+.optical-site .works .works_list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4.5vw,72px) clamp(18px,2.25vw,36px);counter-reset:opproject;}
+.optical-site.wa-site .works .works_list .card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;min-width:0;gap:15px;overflow:visible;counter-increment:opproject;background:transparent;box-shadow:none;border:0;}
+.optical-site .works .works_list .card[hidden]{display:none}
+.optical-site.wa-site .works .works_list .card .card_img{
+  order:-1;position:relative;height:auto;inset:auto;display:block;width:100%;aspect-ratio:1.63;overflow:hidden;
+  background:var(--op-panel);padding:0;outline-offset:4px;
+}
+.optical-site .works .works_list .card .card_img img{width:100%;height:100%;object-fit:cover;transition:scale .45s ease;filter:none;}
+.optical-site .works .works_list .card .card_img::after{content:none}
+.optical-site.wa-site .works .works_list .card .card_text{
+  display:grid;grid-template-columns:35px minmax(0,1fr);align-items:baseline;position:static;
+  margin:0;padding:10px 0 0;border-top:1px solid var(--op-rule);gap:5px 7px;max-width:none;min-width:0
+}
+.optical-site .works .card_text::before{content:counter(opproject,decimal-leading-zero);grid-column:1;grid-row:1;font:500 11px/1.2 var(--op-mono);color:var(--op-muted)}
+.optical-site.wa-site .works .works_list .card .card_title{grid-column:2;color:var(--op-ink);font:550 clamp(17px,1.55vw,25px)/1.22 "Inter Home",Inter,Arial,sans-serif;
+  text-transform:none;letter-spacing:-.035em;max-width:45ch;}
+.optical-site.wa-site .works .works_list .card .card_tags{grid-column:2;color:var(--op-muted);font:400 11px/1.45 var(--op-mono);}
+@media(hover:hover){.optical-site .works .card:hover .card_img img{scale:1.025}.optical-site .works .card_text a:hover{text-decoration:underline;text-underline-offset:3px}}
+.optical-site .price,.optical-site .i-price{gap:0;background:transparent;border-top:1px solid var(--op-ink);border-left:1px solid var(--op-rule)}
+.optical-site.wa-site .price .price-card,.optical-site.wa-site .i-price .price-card{
+  background:transparent;box-shadow:none;border:0;border-right:1px solid var(--op-rule);border-bottom:1px solid var(--op-rule);padding:clamp(20px,2.6vw,42px);
+}
+.optical-site .price-card .price-card_tag{font:600 clamp(19px,1.65vw,29px)/1.2 "Inter Home",Inter,Arial,sans-serif;letter-spacing:-.035em;padding:0;color:var(--op-ink);background:transparent;}
+.optical-site .price-card .price-card_title{font-weight:500}
+.optical-site .price-card .price-card_value{font-weight:650;letter-spacing:-.04em;line-height:1.1;font-size:clamp(26px,2.4vw,40px);color:var(--op-ink)}
+.optical-site .price-card_value-old{letter-spacing:0}
+.optical-site .price-card .price-card_link{color:var(--op-ink);text-decoration:underline;text-underline-offset:3px}
+.optical-site .price .price-card .button{justify-self:start;align-self:start;padding-inline:20px;min-height:44px}
+.optical-site .partners{gap:0;border-block:1px solid var(--op-rule)}
+.optical-site .partner{border-right:1px solid var(--op-rule);padding:14px;}
+.optical-site .partner:last-child{border-right:0}
+.optical-site .partner img{filter:grayscale(1);mix-blend-mode:multiply}
+.optical-site .section-form .form-block{background:var(--op-panel);border:0;border-top:2px solid var(--op-ink);box-shadow:none;padding:clamp(25px,4vw,64px);}
+.optical-site .section-form :is(.subtitle,.case-cta-copy h2){letter-spacing:-.06em;text-align:left}
+.optical-site .form-block_text{color:var(--op-muted)}
+.optical-site :is(.form-item_input,.form-item_textarea,.input-file){border:1px solid var(--op-rule);background:var(--op-paper);color:var(--op-ink);text-align:left}
+.optical-site :is(.form-item_input,.form-item_textarea):focus{border-color:var(--op-ink)}
+.optical-site .form :is(.form-item_input,.button){min-height:47px}
+.optical-site .form-item_input::placeholder,.optical-site .form-item_textarea::placeholder{color:var(--op-muted);opacity:1}
+.optical-site .tabs-head_button.active,.optical-site .filter_item.active{background:var(--op-ink);color:var(--op-paper);border-color:var(--op-ink)}
+.optical-site .tabs-head,.optical-site .filter{gap:6px}
+.optical-site .filter_item{min-height:42px;padding:10px 16px;background:transparent;color:var(--op-ink);border:1px solid var(--op-rule);font:550 14px/1.2 "Inter Home",Inter,Arial,sans-serif;}
+.optical-site .filter_item:hover{border-color:var(--op-ink);transform:none}
+.optical-site .form-brief_section{padding-block-start:20px;border-top:1px solid var(--op-rule)}
+.optical-site .checkbox_input:checked+.checkbox_text::before,.optical-site .radio_input:checked+.radio_text::before{border-color:var(--op-ink)}
+.optical-site .checkbox_input:checked+.checkbox_text::after,.optical-site .radio_input:checked+.radio_text::after{background:var(--op-ink)}
+.optical-site .footer{background:var(--op-ink);color:var(--op-paper)}
+.optical-site .footer .footer-top{align-items:baseline;border-bottom:1px solid #676860;padding-bottom:clamp(18px,2.4vw,36px)}
+.optical-site .footer .f-contacts_city{font:600 12px/1.3 var(--op-mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;color:#c9cbc1;}
+.optical-site .footer a:hover{color:var(--op-lime)}
+.optical-site .footer img{filter:grayscale(1)}
+.optical-site .home-contact-tray .fix-social-actions,.optical-site .home-contact-toggle,.optical-site .cookie{background:var(--op-paper)!important;color:var(--op-ink)!important;border-color:var(--op-rule)!important;box-shadow:none!important}
+.optical-site .fix-social-link::before{background:var(--op-ink)!important}
+.optical-site .fix-social-link::after{border-color:var(--op-rule)!important}
+.optical-site .fix-social-actions svg{filter:grayscale(1)}
+.optical-site .cookie_buttons .js-cookie-button{color:var(--op-ink);background:var(--op-paper);border-color:var(--op-rule)}
+.optical-site .preloader{background:var(--op-paper);color:var(--op-ink)}
+.optical-site .preloader_percent{color:var(--op-muted)}
+.optical-site .preloader_label::before,.optical-site .preloader_progress-fill{background:var(--op-ink)}
+/* Contents leaves: the plate and its caption have a common register. */
+.optical-site.wa-site .breadcrumbs,.optical-site .case-breadcrumbs{font:500 11px/1.55 var(--op-mono);color:var(--op-muted);letter-spacing:.025em;}
+.optical-site .top-screen:where(:not(.wa-art-hero)) .description,.optical-site .wa-art-hero .description{max-width:57ch;line-height:1.53;}
+.optical-site.services-page .link-w-arrow-list{border-color:var(--op-ink)}
+.optical-site.services-page .link-w-arrow{color:var(--op-ink);border-bottom:1px solid var(--op-rule);min-height:45px;padding-block:10px}
+.optical-site.services-page .link-w-arrow svg{color:var(--op-ink)}
+.optical-site.services-page .link-w-arrow:hover{background:var(--op-panel);color:var(--op-ink)}
+.optical-site .i-service{padding-block-start:clamp(12px,1.3vw,20px);border-top:1px solid var(--op-rule);counter-increment:opservice}
+.optical-site .i-services{counter-reset:opservice}
+.optical-site .i-service .i-service_text::before{
+  content:"Услуга / " counter(opservice,decimal-leading-zero);text-transform:uppercase;color:var(--op-muted);
+  display:block;margin:0 0 18px;font:600 11px/1.3 var(--op-mono);letter-spacing:.075em;
+}
+.optical-site .i-service_description{color:var(--op-ink);max-width:47ch}
+.optical-site.wa-site .white-banner,.optical-site.wa-site .blue-banner{background:var(--op-panel);border:0;border-left:4px solid var(--op-ink)}
+.optical-site .block-w-icon_img,.optical-site .case-feature-icon{background:transparent;border:1px solid var(--op-rule);color:var(--op-ink)}
+.optical-site .block-w-icon_img .wa-icon,.optical-site .case-feature-icon .wa-icon{color:var(--op-ink)}
+.optical-site.wa-service-page .table-block{border:0;border-top:1px solid var(--op-ink);padding-inline:0;background:transparent;box-shadow:none}
+.optical-site .table-block tr,.optical-site .table-block td,.optical-site .table-block th{border-color:var(--op-rule)}
+.optical-site .case-wrap{--case-border:var(--op-rule);--case-ink:var(--op-ink);--case-muted:var(--op-muted);--case-radius:0}
+.optical-site .case-stage,.optical-site .case-shot-image{background:var(--op-panel)!important;border-color:var(--op-rule)}
+.optical-site .case-stage-inner,.optical-site .case-stage figcaption{background:transparent;color:var(--op-muted)}
+.optical-site .case-cover-ambient{display:none}
+.optical-site .case-browser{box-shadow:none;border-color:var(--op-rule)}
+.optical-site .case-laptop{filter:none}
+.optical-site .case-stage figcaption i{background:var(--op-ink)}
+.optical-site .case-stage figcaption{border-color:var(--op-rule)}
+.optical-site :is(.case-brand,.case-feature,.case-shot,.case-proof,.case-related-card,.case-decision-panel,.case-letter,.case-dialog,.case-dialog-bar,.case-dialog-footer){background:var(--op-paper);border-color:var(--op-rule);color:var(--op-ink);box-shadow:none}
+.optical-site .case-decision-panel{background:var(--op-panel)}
+.optical-site .case-section-head,.optical-site .case-jump{border-top:1px solid var(--op-ink);padding-top:15px}
+.optical-site .case-feature-grid{gap:0;border-left:1px solid var(--op-rule);border-top:1px solid var(--op-rule)}
+.optical-site .case-feature{border:none;border-right:1px solid var(--op-rule);border-bottom:1px solid var(--op-rule)}
+.optical-site .case-tags li,.optical-site .case-cta-form label,.optical-site .case-label,.optical-site .case-text-link,.optical-site .case-label .wa-icon,.optical-site .case-jump a,.optical-site .case-decision-notes,.optical-site .case-related-card--next .case-related-info small{color:var(--op-ink)}
+.optical-site .case-text-link{text-decoration:underline}
+.optical-site .case-tags li{border:1px solid var(--op-rule);background:transparent}
+.optical-site .case-label{font:600 11px/1.36 var(--op-mono);letter-spacing:.065em}
+.optical-site .case-site-button:hover .wa-icon{color:inherit}
+.optical-site .case-feature h3{color:var(--op-ink)}
+.optical-site .case-media-action,.optical-site .case-dialog-button{background:var(--op-paper);color:var(--op-ink)}
+.optical-site .case-media-action:hover,.optical-site .case-dialog-button:hover{background:var(--op-lime)}
+.optical-site .case-shot figcaption,.optical-site .case-related-info{border-top:1px solid var(--op-rule)}
+.optical-site .case-proof .case-letter,.optical-site .review_img,.optical-site .top-screen_pic img:not([data-art-style]):not([src*="/optical/"]){filter:grayscale(1)}
+.optical-site .case-cta-art:not([src*="/optical/"]){filter:grayscale(1)}
+.optical-site .review_title{font-family:"Inter Home",Inter,Arial,sans-serif;font-weight:600;letter-spacing:-.025em;text-transform:none}
+.optical-site .r-numbers-item{border-top:1px solid var(--op-rule);padding-block-start:10px}
+.optical-site :is(.reviews .review,.slider-reviews .review,.r-numbers-item){background:transparent;box-shadow:none}
+@media (min-width:1101px){
+  .optical-site .header_left{display:contents}
+  .optical-site .header .header_right{order:2;margin-left:auto}
+  .optical-site .header .header_left>.button{order:3;margin-left:clamp(8px,1.5vw,28px)}
+  .optical-site .header .logo{order:1}
+}
+@media (max-width:1100px){
+  .optical-site .nav{background:var(--op-paper);align-items:stretch;text-align:left;gap:0;max-height:100svh;padding:85px var(--wa-gutter) 45px;}
+  .optical-site .nav_link{flex:none;border-top:1px solid var(--op-rule);padding:12px 0;min-height:48px;font:650 clamp(24px,5.8vw,44px)/1.06 Bounded,Arial,sans-serif;letter-spacing:-.06em;}
+  .optical-site .nav_link span:last-child{display:none}
+  .optical-site .nav_link:hover span:first-child{transform:none}
+  .optical-site .nav .button{align-self:start;margin-top:20px}
+}
+@media(max-width:768px){
+  .optical-site.wa-site{--wa-gutter:clamp(17px,4.7vw,28px);--wa-section-space:48px;--op-block:48px;}
+  .optical-site .header .logo{width:clamp(142px,43vw,184px)}
+  .optical-site .header_wrap{min-height:68px}
+  .optical-site .s-bitrix{min-height:0;height:auto;padding:20px;gap:14px;}
+  .optical-site .s-bitrix_description{line-height:1.5}
+  .optical-site .op-register{margin-bottom:19px;font-size:9px}
+  .optical-site .services{gap:12px}
+  .optical-site .main :is(.title,.title-sm,.subtitle){font-size:clamp(26px,6.9vw,42px)}
+  .optical-site .home-services-section .title-sm{line-height:1.06}
+  .optical-site.wa-site .works .works_list{grid-template-columns:minmax(0,1fr);gap:30px;}
+  .optical-site.wa-site .works .works_list .card .card_img{aspect-ratio:1.42}
+  .optical-site.wa-site .works .works_list .card .card_text{grid-template-columns:28px minmax(0,1fr);gap:6px}
+  .optical-site.wa-site .works .works_list .card .card_title{font-size:19px}
+  .optical-site .partners .partner{height:auto;min-height:68px}
+  .optical-site .partner:nth-child(even){border-right:0}
+  .optical-site .partner:nth-child(-n+2){border-bottom:1px solid var(--op-rule)}
+  .optical-site .filter_item{font-size:13px;padding-inline:12px;min-height:42px}
+  .optical-site .case-wrap h1{font-size:clamp(27px,6.5vw,45px)}
+  .optical-site .inner-title,.optical-site .wa-art-hero .inner-title{font-size:clamp(28px,6.65vw,43px);line-height:1.08}
+  .optical-site .i-service .i-service_text::before{margin-bottom:10px;font-size:10px}
+  .optical-site .home-facts{margin-bottom:0}
+  .optical-site .form-brief .form-item_input,.optical-site .form-brief .form-item_textarea,.optical-site .section-form .form-item_input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.optical-site :is(.card_img img,.button,.nav_link,.nav_link span,.case-media-action){transition:none!important}}
+/* Commercial information cues stay legible on this edition's lighter plates. */
+.optical-site.wa-site{--studio-ink:var(--op-ink);--studio-muted:var(--op-muted);--studio-hair:var(--op-rule);--studio-paper:var(--op-paper);--studio-radius:0;}
+.optical-site .wa-card-index,.optical-site .wa-card-open{color:var(--op-ink);font-family:var(--op-mono)}
+.optical-site .wa-card-open{border-color:var(--op-rule);background:var(--op-paper)}
+.optical-site .service-card:hover .wa-card-open{color:var(--op-ink);background:var(--op-lime);border-color:var(--op-ink)}
+.optical-site .wa-work-link,.optical-site .wa-doc-open{background:var(--op-paper);border:1px solid var(--op-rule);color:var(--op-ink);box-shadow:none}
+.optical-site .wa-work-link{font:550 12px/1.25 var(--op-mono);padding:8px 10px}
+.optical-site .i-service_text:has(.wa-service-index)::before{content:none}
+.optical-site .wa-service-index,.optical-site.wa-site :is(.wa-hero-secondary,.wa-directory-link){color:var(--op-ink)}
+.optical-site .wa-form-helper{color:var(--op-muted)}
+.optical-site .wa-mail-tools{color:var(--op-ink)}
+.optical-site .slider-bitrix .slider-button svg{display:block;margin:auto}
+
+.optical-site .fix-social-link .wa-icon.optical-contact-icon{color:#f3f3ef!important;filter:none!important;position:relative;z-index:3}
+.optical-site .fix-social-link:hover .wa-icon.optical-contact-icon{color:#d2f238!important}
+.optical-site .fix-social-actions{color:#f3f3ef}
+.optical-site .of-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.65}
+.optical-site.services-page .link-w-arrow-list{margin-top:clamp(14px,1.6vw,25px)}
+.optical-site .f-contacts a{text-underline-offset:.18em}
+.optical-site .wa-form-draft{max-width:42rem}
