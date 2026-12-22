@@ -32,11 +32,13 @@
       if (!allowed() || failed) {
         video.pause();
         card.removeAttribute('data-video-ready');
+        card.removeAttribute('data-preview-moving');
         toggle.hidden = true;
         return;
       }
       if (!visible || document.hidden || paused || awaitingGesture) {
         video.pause();
+        card.removeAttribute('data-preview-moving');
         return;
       }
       if (!video.hasAttribute('src')) {
@@ -61,8 +63,10 @@
     video.addEventListener('playing', () => {
       if (failed || !allowed() || !visible || document.hidden || paused) return;
       card.setAttribute('data-video-ready','');
+      card.setAttribute('data-preview-moving','');
       toggle.hidden = false;
     });
+    video.addEventListener('pause', () => card.removeAttribute('data-preview-moving'));
     video.addEventListener('error', fail);
     toggle.addEventListener('click', () => {
       if (awaitingGesture) awaitingGesture = false;

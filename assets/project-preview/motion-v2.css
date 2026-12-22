@@ -41,6 +41,20 @@
  [data-preview-kind="pilates"] .wa-preview-video{transition:opacity .4s ease}
 }
 
+.wa-pilates-wash,.wa-pilates-logo{
+ position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;
+}
+.wa-pilates-wash{background:linear-gradient(145deg,#35182324,#24131d57);z-index:1}
+.wa-pilates-logo{inset:50% auto auto 50%;width:min(37%,240px);height:auto;aspect-ratio:1;translate:-50% -50%;z-index:2}
+.wa-project-preview[data-video-ready] :is(.wa-pilates-wash,.wa-pilates-logo){opacity:1}
+#works .project-visual .wa-pilates-logo>img,.work-entry-art .wa-pilates-logo>img{
+ position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;
+}
+.wa-pilates-spinner{position:absolute;inset:0;animation:wa-pilates-spin 32s linear infinite;animation-play-state:paused}
+#works .wa-pilates-spinner>img,.work-entry-art .wa-pilates-spinner>img{display:block;width:100%;height:100%;object-fit:contain}
+[data-preview-moving] .wa-pilates-spinner{animation-play-state:running}
+@keyframes wa-pilates-spin{to{transform:rotate(360deg)}}
+
 :is(#works .project-visual,.work-entry-art)[data-preview-seasons]{position:relative;isolation:isolate;overflow:hidden}
 :is(#works .project-visual,.work-entry-art)[data-preview-seasons] .wa-season-summer{
  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;
@@ -51,6 +65,8 @@
  :is(.project-link,.work-entry-link):hover .wa-season-summer{opacity:1!important}
 }
 @media(prefers-reduced-motion:reduce){
- .wa-project-preview .wa-preview-video,.wa-project-preview .wa-preview-toggle{display:none}
+ .wa-project-preview .wa-preview-video,.wa-project-preview .wa-preview-toggle,
+ .wa-pilates-wash,.wa-pilates-logo{display:none}
+ .wa-pilates-spinner{animation:none}
  :is(#works .project-visual,.work-entry-art)[data-preview-seasons] .wa-season-summer{transition:none}
 }
