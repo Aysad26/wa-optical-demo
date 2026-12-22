@@ -1,0 +1,63 @@
+/* Only loaded by the two optional home-page studies. */
+.atlas-home .wa17-stage .optical-field {
+  position: absolute;
+  inset: -7% -3.5% -7% -17%;
+  width: 120.5%;
+  max-inline-size: none;
+  height: 114%;
+  z-index: 0;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(to right, transparent, #000 20% 88%, transparent),
+    linear-gradient(transparent, #000 20% 80%, transparent);
+  mask-composite: intersect;
+}
+.optical-pause {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #41444a;
+  background: transparent;
+  border: 0;
+}
+.optical-pause::before {
+  content: "";
+  position: absolute;
+  width: 31px;
+  height: 31px;
+  border: 1px solid #c7c8c7;
+  border-radius: 50%;
+  background: white;
+}
+.optical-pause::after {
+  content: "";
+  position: relative;
+  width: 8px;
+  height: 10px;
+  border-inline: 2px solid;
+}
+.optical-pause[data-stopped]::after {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-left: 9px solid;
+  translate: 5px 0;
+}
+.optical-pause:is(:hover,:focus-visible)::before { border-color: currentColor; }
+@media (max-width: 760px) {
+  .atlas-home .wa17-stage .optical-field {
+    inset: -6% -5% -2%;
+    width: 110%;
+    height: 108%;
+  }
+  .optical-pause { left: -7px; bottom: -11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .optical-pause, .optical-field { display: none; }
+}

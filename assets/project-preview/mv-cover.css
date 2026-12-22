@@ -1,0 +1,19 @@
+/* Use the same brand artwork on the film, its poster and related projects. */
+.mv-cover {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  background: #766153;
+}
+.mv-cover > img { display: block; height: auto; }
+.case-brand .mv-cover img, .case-related-card .mv-cover img { object-position: 50% 66%; }
+.mv-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    url("./mvpilates/brand.svg") 50% 64% / min(60%, 390px) auto no-repeat,
+    linear-gradient(145deg, #261a1824, #24131d4d);
+}
