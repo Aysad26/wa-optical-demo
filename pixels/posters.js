@@ -168,10 +168,11 @@ function government(g,w,h,p,hover,x,y){
   }
   deck(189,136,-83-18*spread,16);
   deck(197,141,-102-32*spread,9);
-  deck(156,104,-126-51*spread,20);
+  const roofY=-126-51*spread;
+  deck(156,104,roofY,20);
   for(let i=-12;i<=12;i++){
     const u=i*11.7;
-    const ends=[[u,-127,-92],[u,-127,92]].map(project);
+    const ends=[[u,roofY,-92],[u,roofY,92]].map(project);
     g.beginPath();g.moveTo(...ends[0]);g.lineTo(...ends[1]);
     g.lineWidth=1.3;g.strokeStyle='#555854';g.stroke();
   }
