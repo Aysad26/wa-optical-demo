@@ -72,3 +72,32 @@
   .pixel-edition .print-slice { display:none }
   .pixel-edition .section-head h2.in-register { color:CanvasText }
 }
+
+/* The background lives behind all sections, including the footer. */
+body.pixel-edition.full-grain { isolation:isolate }
+.pixel-edition > .page-grain {
+  position:fixed; inset:0; z-index:-1;
+  width:100%; height:100%; height:100lvh; display:block;
+  pointer-events:none; user-select:none;
+}
+.full-grain .grain-switch {
+  position:fixed; left:auto; bottom:max(20px,env(safe-area-inset-bottom));
+  right:max(0px,calc((100vw - min(1490px, 89.9vw)) / 4 - 22px));
+  z-index:4;
+}
+@media (max-width:900px) {
+  .full-grain .grain-switch { width:clamp(24px,5.3vw,44px); right:0 }
+  .full-grain .grain-switch:focus-visible { outline-offset:-2px }
+}
+@media (max-width:760px) {
+  .full-grain .grain-switch { width:24px; --shift:calc((25px - var(--gutter)) / 2) }
+  .full-grain .grain-switch::before { width:calc(var(--gutter) - 1px); height:30px; border-right:0; justify-self:end }
+  .full-grain .grain-switch:not([data-frozen])::after { width:8px; height:10px; border-width:2px; translate:var(--shift) }
+  .full-grain .grain-switch[data-frozen]::after { translate:calc(var(--shift) + 4px) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pixel-edition > .page-grain { opacity:.68 }
+}
+@media print, (forced-colors:active) {
+  .pixel-edition > .page-grain, .full-grain .grain-switch { display:none }
+}

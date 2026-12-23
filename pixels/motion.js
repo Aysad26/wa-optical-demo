@@ -1,4 +1,4 @@
-import {mountHero} from './screen.js';
+import {mountHero} from './screen.js?v=page';
 import {getPlate} from './posters.js';
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');

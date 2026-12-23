@@ -1,3 +1,4 @@
+import {mountPaper} from './page-field.js';
 import {createStudySurface,traceMark} from '../assets/scene17/study-kit.js';
 import {tileMark} from '../assets/scene17/griddler.js';
 import {heroMarkScale} from '../assets/scene17/hero-fit.js';
@@ -68,7 +69,9 @@ export function mountHero(stage,reduce){
   const button=stage.parentElement.querySelector('.grain-switch');
   grain.setAttribute('aria-hidden','true');
   grain.className='halftone';
-  stage.prepend(grain);
+  const local=new URLSearchParams(location.search).get('bg')==='hero';
+  const paper=local?null:mountPaper(grain,dots,reduce);
+  if(local)stage.prepend(grain);
   const mouse={x:.5,y:.5,power:0};
   let tx=.5,ty=.5,hover=false,lock=false,frozen=false,visible=false;
   let w,h,sw,sh,patches,dirty=true,request=0,previous=0,lastPrint=0,clock=0;
@@ -133,29 +136,32 @@ export function mountHero(stage,reduce){
     else ({progress,velocity}=advanceAssembly(progress,velocity,target,dt));
     stamp(max(progress,ease(scroll*2.3)),scroll);
 
-    if(!frozen&&!still){
+    if(local&&!frozen&&!still){
       clock+=dt;
       const follow=1-Math.exp(-8*dt);
       mouse.power+=((hover?1:0)-mouse.power)*follow;
       mouse.x+=(tx-mouse.x)*follow;mouse.y+=(ty-mouse.y)*follow;
     }
-    if(dirty||(!still&&!frozen&&now-lastPrint>=1000/30-1)){
+    if(local&&(dirty||(!still&&!frozen&&now-lastPrint>=1000/30-1))){
       printFold(dots,sw,sh,patches,still?0:clock,scroll,still?{x:0,y:0,power:0}:mouse);
       lastPrint=now;dirty=false;
     }
-    if(!still&&(!frozen||progress!==target||velocity))schedule();
+    if(!still&&((local&&!frozen)||progress!==target||velocity))schedule();
     else previous=0;
   }
   function resize(){
-    const rect=stage.getBoundingClientRect(),r=grain.getBoundingClientRect();
-    if(!rect.width||!r.width)return;
+    const rect=stage.getBoundingClientRect();
+    if(!rect.width)return;
     w=rect.width; h=rect.height;
     surface.resize(w,h);lastPose='';
-    const ratio=min(devicePixelRatio||1,2,1440/r.width);
-    sw=r.width;sh=r.height;
-    grain.width=round(sw*ratio);grain.height=round(sh*ratio);
-    dots.setTransform(grain.width/sw,0,0,grain.height/sh,0,0);
-    patches=makeScreen(sw,sh);dirty=true;
+    if(local){
+      const r=grain.getBoundingClientRect();
+      const ratio=min(devicePixelRatio||1,2,1440/r.width);
+      sw=r.width;sh=r.height;
+      grain.width=round(sw*ratio);grain.height=round(sh*ratio);
+      dots.setTransform(grain.width/sw,0,0,grain.height/sh,0,0);
+      patches=makeScreen(sw,sh);dirty=true;
+    }
     if(!stage.hasAttribute('data-wa17-ready'))stamp(0,0);
     stage.setAttribute('data-wa17-ready','');
     schedule();
@@ -173,8 +179,8 @@ export function mountHero(stage,reduce){
     cancelAnimationFrame(request);request=previous=0;dirty=true;
     controls();
   }
-  window.addEventListener('scroll',()=>{if(frozen&&!reduce.matches)schedule()},{passive:true});
-  button.addEventListener('click',()=>{frozen=!frozen;controls()});
+  window.addEventListener('scroll',()=>{if((!local||frozen)&&!reduce.matches)schedule()},{passive:true});
+  button.addEventListener('click',()=>{frozen=!frozen;paper?.(frozen);controls()});
   stage.addEventListener('focus',()=>{inputAt=scrollY;schedule()});
   stage.addEventListener('click',()=>{inputAt=scrollY;lock=!lock;controls()});
   stage.addEventListener('keydown',e=>{
@@ -183,8 +189,10 @@ export function mountHero(stage,reduce){
   });
   stage.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
-    const r=grain.getBoundingClientRect();
-    tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;
+    if(local){
+      const r=grain.getBoundingClientRect();
+      tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;
+    }
     hover=true;schedule();
   });
   stage.addEventListener('pointerleave',()=>{hover=false;schedule()});
