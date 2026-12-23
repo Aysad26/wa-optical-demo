@@ -1,15 +1,10 @@
 import {dataGlobe} from './sphere.js';
 import {knot} from './ribbon.js';
 
-const {min,max,sin,cos,abs,floor,PI}=Math;
+const {min,max,sin,cos,abs}=Math;
 const clamp=x=>max(0,min(x,1));
 const ease=x=>clamp(x)**2*(3-2*clamp(x));
-const coal='#111416',white='#f5f6ef',lime='#caff32',paper='#e8eae5';
-function path(g,points){
-  g.beginPath();
-  for(const [x,y] of points)g.lineTo(x,y);
-  g.closePath();
-}
+const coal='#111416',lime='#caff32',paper='#e8eae5';
 function paint(g,w,h,color){
   g.fillStyle=color;g.fillRect(0,0,w,h);
 }
@@ -86,81 +81,17 @@ function contact(sheet,g,w,h,p,over,x,y){
   g.restore();
 }
 
-// Orthographic projection of a colonnade. The front-to-back slats
-// change their spacing and angle as a single building turns in the light.
-function government(g,w,h,p,hover,x,y){
-  paint(g,w,h,coal);
-  const q=sin((p-.43)*3.7+hover*(x-.5)*1.45);
-  const angle=.56+.35*q;
-  const z=min(w/632,h/534);
-  g.save();g.translate(w*.5,h*.5);g.scale(z,z);
-  const dx=sin(angle),dz=cos(angle);
-  const project=([a,b,c])=>[a*dz+c*dx,b+(a*dx-c*dz)*(.38+.16*hover*(y-.5))];
-  const gap=(.064+.14*hover)*w/z;
-  const gate=((p*.92+.11)*(1-hover)+(.14+.72*x)*hover-.50)*w/z;
-  const face=(pts,fill)=>{
-    const contour=pts.map(project);
-    path(g,contour);
-    g.fillStyle=fill;g.fill();
-    g.strokeStyle=coal;g.lineWidth=1.42;g.stroke();
-    if(contour.every(pt=>pt[0]<gate-gap)||contour.every(pt=>pt[0]>gate+gap))return;
-    // A moving section shows the model as a drafting plate.
-    g.save();g.beginPath();g.rect(gate-gap,-300,2*gap,600);g.clip();
-    path(g,contour);
-    g.fillStyle='#141813';g.fill();
-    g.lineWidth=1.35;g.strokeStyle=lime;g.stroke();
-    g.restore();
-  };
-  const block=(l,r,top,bottom,f,b,front,side,roof)=>{
-    face([[r,top,f],[r,bottom,f],[r,bottom,b],[r,top,b]],side);
-    face([[l,top,f],[r,top,f],[r,bottom,f],[l,bottom,f]],front);
-    face([[l,top,f],[r,top,f],[r,top,b],[l,top,b]],roof);
-  };
-  const deck=(width,depth,level,thickness)=>{
-    block(-width,width,level,level+thickness,-depth,depth,white,'#858982','#ced2cc');
-  };
-  for(let j=2;j>=0;j--)deck(196+j*13,137+j*13,94+j*12,9);
-  block(-152,152,-67,94,-72,72,'#3b403e','#252928','#888');
-  for(let j=0;j<9;j++){
-    const v=105-j*26;
-    block(152,178,-67,94,v-5,v+5,'#c7cac8','#878c87','#aaa');
-  }
-  const spread=1-ease(p*2.6);
-  for(let i=0;i<14;i++){
-    const u=(i-6.5)*26;
-    const b=.5+.5*cos(i*.56-q*3.5);
-    const rise=spread*(42+61*b);
-    block(u-7,u+7,-67+rise,94,-113-18*b,-72,white,'#858982','#ced2cc');
-  }
-  deck(189,136,-83-18*spread,16);
-  deck(197,141,-102-32*spread,9);
-  const roofY=-126-51*spread;
-  deck(156,104,roofY,20);
-  for(let i=-12;i<=12;i++){
-    const u=i*11.7;
-    const ends=[[u,roofY,-92],[u,roofY,92]].map(project);
-    g.beginPath();g.moveTo(...ends[0]);g.lineTo(...ends[1]);
-    g.lineWidth=1.15;g.strokeStyle='#787e75';g.stroke();
-    g.save();g.beginPath();g.rect(gate-gap,-300,2*gap,600);g.clip();
-    g.beginPath();g.moveTo(...ends[0]);g.lineTo(...ends[1]);
-    g.strokeStyle='#aed236';g.lineWidth=1;g.stroke();g.restore();
-  }
-  g.restore();
-}
-
-
 export async function getPlate(kind){
   if(kind==='development')return dataGlobe();
   if(kind==='design')return knot();
-  if(kind==='gov')return government;
   if(kind==='support'){
     const sheet=await prepareHands();
     return sheet?contact.bind(null,sheet):null;
   }
-  if(kind==='crm'){
-    // On modern devices only the worker needs to build the cloud.
-    const {cumulus}=await import('./cumulus.js');
+  if(kind==='gov'||kind==='crm'){
+    // Only construct the geometry here when a worker is unavailable.
+    const create=kind==='gov'?(await import('./civic.js')).civic:(await import('./cumulus.js?v=bits')).cumulus;
     let draw;
-    return (...args)=>(draw??=cumulus())(...args);
+    return (...args)=>(draw??=create())(...args);
   }
 }

@@ -55,33 +55,37 @@ function vapour(rand){
   return cloud;
 }
 
-// Narrow streams of pixels travel behind and across the lower cloud.
+// Paired columns of bitmap numerals. Keep each bit stable for the full
+// fall and let the next one emerge behind the lower edge of the cloud.
+const bits=[
+  ['01110','11011','11011','11011','11011','11011','01110'],
+  ['00110','01110','00110','00110','00110','00110','01111']
+].map(rows=>rows.flatMap((row,j)=>Array.from(row,(v,i)=>v==='1'?[i,j]:null).filter(Boolean)));
 function stream(g,ox,oy,R,t,front){
-  let s=1799;
-  const random=()=>((s=Math.imul(s,1664525)+1013904223|0)>>>0)/4294967296;
-  const unit=R/185;
-  for(let i=0;i<88;i++){
-    const u=(i-43.5)/55;
-    const r=random(),light=random()>.59;
-    const x=ox+u*R;
-    const tide=sin(u*9+t*.9)*.055;
-    const wave=(.49+.28*random())*(1-u*u*.89)+tide;
-    const offset=-.123+.183*random()-.048*cos(6*u);
-    const n=2+floor(6*random());
-    const phase=random()*3;
-    const speed=.17+.24*random();
-    const b=(r>.93?2.4:r>.78?1.65:r>.35?1.15:.78)*unit;
-    const start=clamp((random()*.4+.26)+tide);
-    const foreground=r>.56&&abs(u)<.71;
-    g.fillStyle=light?'#beef27':'#14171a';
-    for(let j=0;j<n;j++){
-      const height=(random()<.78?b:unit*(5+18*random()));
-      if(front!==foreground)continue;
-      const a=(phase+speed*t+j/n)%1;
-      const y=oy+R*(offset+a*wave);
-      const strength=min(1,abs(a-start)*8,9*(1-a),a*9);
-      g.globalAlpha=strength*min(1,front?1.8*a+.14:.63)*(a<start?.86:.73);
-      g.fillRect(x,y,b,height);
+  let seed=8153;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+  for(let i=0;i<21;i++){
+    const u=(i-10)*.072;
+    const depth=random(),near=depth>.51&&abs(u)<.65;
+    const x=ox+u*R,lag=random()*7;
+    const speed=.21+.18*random();
+    const pitch=max(.91,(.96+depth*.58)*R/174);
+    const drop=(.55+.18*random())*(1-.57*u*u);
+    const count=2+floor(3*random());
+    if(front!==near)continue;
+    for(let k=0;k<count;k++){
+      const a=lag+t*speed+k/count;
+      const phase=a-floor(a);
+      const f=phase*(.67+.33*phase);
+      const y=oy+R*((near?.105:.14)+f*drop);
+      const index=i*11+k*37+floor(a)*13;
+      const shape=bits[((index*7)^(index>>2))&1];
+      const onCloud=near&&y<oy+R*(.258-.103*u*u);
+      g.fillStyle=onCloud?(index%3?'#edeee8':'#caff32'):index%9===0?'#88af15':'#14181a';
+      g.globalAlpha=clamp(phase*7)*clamp((1-phase)*4)*(.48+.51*depth);
+      const left=round(x-2.5*pitch);
+      const top=round(y-3.5*pitch);
+      for(const [col,row] of shape)g.fillRect(left+col*pitch,top+row*pitch,pitch+.06,pitch+.06);
     }
   }
   g.globalAlpha=1;

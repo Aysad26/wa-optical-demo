@@ -1,6 +1,7 @@
+import {mountNumbers} from './numbers.js';
 import {advanceAssembly} from '../assets/scene17/assembly-motion.js';
 import {mountHero} from '../pixels/screen.js?v=page';
-import {getPlate} from './plates.js?v=vapor';
+import {getPlate} from './plates.js?v=section';
 import {mountInterference} from './interference.js?v=ambient';
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,7 +52,7 @@ function render(kind,width,height,args,receive){
   if(pending.has(kind))return true;
   try{
     if(!worker){
-      worker=new Worker(new URL('./render.js?v=vapor',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./render.js?v=section',import.meta.url),{type:'module'});
       worker.onmessage=({data})=>{
         if(data.unsupported){fallback();return}
         const done=pending.get(data.kind);
@@ -73,7 +74,8 @@ async function poster(link){
   const box=link.querySelector('.svc-visual');
   const kind=link.dataset.svcMotion;
   const cloud=kind==='crm';
-  const kinetic=kind==='design'||kind==='development'||cloud;
+  const model=cloud||kind==='gov';
+  const kinetic=kind==='design'||kind==='development'||model;
   const art=await getPlate(kind);
   if(!art)return;
   const canvas=document.createElement('canvas');
@@ -107,19 +109,19 @@ async function poster(link){
     const still=reduced.matches,freeze=paused()&&!still;
     const inFrame=r.top<vh-6&&r.bottom>6;
     // The WebP is a still frame of this very same scene, including the cuts.
-    if(cloud&&still){
+    if(model&&still){
       canvas.remove();box.removeAttribute('data-print-ready');
       progress=velocity=clock=hover=previous=0;over=focus=false;key='';
       return;
     }
-    if(cloud&&!inFrame)return;
+    if(model&&(!inFrame||freeze&&!canvas.isConnected))return;
     const elapsed=Math.min(72,now-previous);
     if(freeze&&r.width===frameWidth&&r.height===frameHeight)return;
     frameWidth=r.width;frameHeight=r.height;
     const loop=kinetic&&inFrame&&!still&&!freeze;
     if(loop){
       schedule();
-      const fps=cloud?(parallel?24:15):parallel?(over||focus?30:24):18;
+      const fps=model?(parallel?24:15):parallel?(over||focus?30:24):18;
       if(previous&&now-lastDraw<1000/fps-1)return;
       if(previous&&now-previous<250)clock+=elapsed*.001;
     }
@@ -142,8 +144,8 @@ async function poster(link){
       ({progress,velocity}=advanceAssembly(progress,velocity,target,elapsed*.001));
     }
     // Cap software rasterisation on very dense displays.
-    const pitch=kind==='design'||cloud?Math.max(1.23,devicePixelRatio):devicePixelRatio;
-    const cap=cloud?315000:kind==='design'?425000:kind==='development'?810000:1300000;
+    const pitch=kind==='gov'?Math.max(1.6,devicePixelRatio):kind==='design'||cloud?Math.max(1.23,devicePixelRatio):devicePixelRatio;
+    const cap=kind==='gov'?405000:cloud?315000:kind==='design'?425000:kind==='development'?810000:1300000;
     const ratio=Math.min(pitch||1,2,Math.sqrt(cap/(r.width*r.height)));
     const width=Math.round(r.width*ratio),height=Math.round(r.height*ratio);
     const time=still?0:clock;
@@ -153,7 +155,7 @@ async function poster(link){
     const sizeChanged=canvas.width!==width||canvas.height!==height;
     const join=progress;
     const args=[r.width,r.height,p,hover,x,y,time,join];
-    if(loop&&(cloud||canvas.isConnected&&!sizeChanged)&&render(kind,width,height,args,bitmap=>{
+    if(loop&&(model||canvas.isConnected&&!sizeChanged)&&render(kind,width,height,args,bitmap=>{
       if(!visible.has(box)||frameWidth!==r.width||frameHeight!==r.height)return;
       if(sizeChanged){canvas.width=width;canvas.height=height}
       g.setTransform(1,0,0,1,0,0);
@@ -205,6 +207,7 @@ control.addEventListener('click',()=>{
 });
 new MutationObserver(updateLabel).observe(control,{attributes:true,attributeFilter:['title','aria-label']});
 updateLabel();
+mountNumbers(reduced,control);
 document.querySelectorAll('#services .svc-card').forEach(poster);
 document.querySelectorAll('main > .section > .section-head h2').forEach(el=>headings?.observe(el));
 window.addEventListener('scroll',schedule,{passive:true});
