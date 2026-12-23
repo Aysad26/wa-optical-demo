@@ -1,7 +1,8 @@
-// Both surfaces share a worker. The UI permits one request per surface in
+// The moving cards share a worker. The UI permits one request per surface in
 // flight, so fast scrolling never produces a backlog of obsolete frames.
 import {dataGlobe} from './sphere.js';
 import {knot} from './ribbon.js';
+import {cumulus} from './cumulus.js';
 
 const surfaces=new Map();
 self.onmessage=({data})=>{
@@ -10,7 +11,7 @@ self.onmessage=({data})=>{
     if(!surfaces.has(kind)){
       const canvas=new OffscreenCanvas(width,height);
       const g=canvas.getContext('2d',{alpha:false});
-      surfaces.set(kind,{canvas,g,draw:kind==='design'?knot():dataGlobe()});
+      surfaces.set(kind,{canvas,g,draw:kind==='crm'?cumulus():kind==='design'?knot():dataGlobe()});
     }
     const {canvas,g,draw}=surfaces.get(kind);
     if(canvas.width!==width||canvas.height!==height){

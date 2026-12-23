@@ -1,5 +1,6 @@
+import {advanceAssembly} from '../assets/scene17/assembly-motion.js';
 import {mountHero} from '../pixels/screen.js?v=page';
-import {getPlate} from './plates.js?v=cloud';
+import {getPlate} from './plates.js?v=vapor';
 import {mountInterference} from './interference.js?v=ambient';
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -50,7 +51,7 @@ function render(kind,width,height,args,receive){
   if(pending.has(kind))return true;
   try{
     if(!worker){
-      worker=new Worker(new URL('./render.js',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./render.js?v=vapor',import.meta.url),{type:'module'});
       worker.onmessage=({data})=>{
         if(data.unsupported){fallback();return}
         const done=pending.get(data.kind);
@@ -71,7 +72,8 @@ function render(kind,width,height,args,receive){
 async function poster(link){
   const box=link.querySelector('.svc-visual');
   const kind=link.dataset.svcMotion;
-  const kinetic=kind==='design'||kind==='development';
+  const cloud=kind==='crm';
+  const kinetic=kind==='design'||kind==='development'||cloud;
   const art=await getPlate(kind);
   if(!art)return;
   const canvas=document.createElement('canvas');
@@ -80,6 +82,13 @@ async function poster(link){
   if(!g)return;
   let x=.5,y=.5,tx=.5,ty=.5,hover=0,focus=false,over=false,previous=0,key='';
   let clock=0,lastDraw=0,frameWidth=0,frameHeight=0;
+  let progress=0,velocity=0;
+  function reveal(join){
+    if(!canvas.isConnected){
+      box.append(canvas);box.setAttribute('data-print-ready','');
+    }
+    if(cloud)canvas.dataset.phase=join>.999?'assembled':join<.001?'grid':'joining';
+  }
   function aim(e){
     if(reduced.matches||paused())return;
     const r=box.getBoundingClientRect();
@@ -97,13 +106,20 @@ async function poster(link){
   track(box,(r,vh,now)=>{
     const still=reduced.matches,freeze=paused()&&!still;
     const inFrame=r.top<vh-6&&r.bottom>6;
+    // The WebP is a still frame of this very same scene, including the cuts.
+    if(cloud&&still){
+      canvas.remove();box.removeAttribute('data-print-ready');
+      progress=velocity=clock=hover=previous=0;over=focus=false;key='';
+      return;
+    }
+    if(cloud&&!inFrame)return;
     const elapsed=Math.min(72,now-previous);
     if(freeze&&r.width===frameWidth&&r.height===frameHeight)return;
     frameWidth=r.width;frameHeight=r.height;
     const loop=kinetic&&inFrame&&!still&&!freeze;
     if(loop){
       schedule();
-      const fps=parallel?(over||focus?30:24):18;
+      const fps=cloud?(parallel?24:15):parallel?(over||focus?30:24):18;
       if(previous&&now-lastDraw<1000/fps-1)return;
       if(previous&&now-previous<250)clock+=elapsed*.001;
     }
@@ -116,9 +132,18 @@ async function poster(link){
     if(Math.abs(hover-goal)>.002 || (goal && Math.abs(x-(over?tx:.83))+Math.abs(y-(over?ty:.61))>.002))schedule();
     if(Math.abs(hover-goal)<.002)hover=goal;
     const p=reduced.matches ? .5 : clamp((vh-r.top)/(vh+r.height));
+    if(cloud&&!freeze){
+      // Centre-screen crossing and focus use the hero's damped spring.
+      // At rest keep a long pause between brief registrations.
+      const beat=clock%10;
+      const crossing=clamp(1-Math.abs(p-.50)*5.3);
+      const smooth=crossing*crossing*(3-2*crossing);
+      const target=goal||(beat>2.8&&beat<4.45)?1:smooth;
+      ({progress,velocity}=advanceAssembly(progress,velocity,target,elapsed*.001));
+    }
     // Cap software rasterisation on very dense displays.
-    const pitch=kind==='design'?Math.max(1.23,devicePixelRatio):devicePixelRatio;
-    const cap=kind==='design'?425000:kind==='development'?810000:1300000;
+    const pitch=kind==='design'||cloud?Math.max(1.23,devicePixelRatio):devicePixelRatio;
+    const cap=cloud?315000:kind==='design'?425000:kind==='development'?810000:1300000;
     const ratio=Math.min(pitch||1,2,Math.sqrt(cap/(r.width*r.height)));
     const width=Math.round(r.width*ratio),height=Math.round(r.height*ratio);
     const time=still?0:clock;
@@ -126,22 +151,23 @@ async function poster(link){
     if(next===key)return;
     key=next;
     const sizeChanged=canvas.width!==width||canvas.height!==height;
-    if(loop&&canvas.isConnected&&!sizeChanged&&render(kind,width,height,
-      [r.width,r.height,p,hover,x,y,time],bitmap=>{
-        if(width!==canvas.width||height!==canvas.height||!visible.has(box))return;
-        g.setTransform(1,0,0,1,0,0);
-        g.drawImage(bitmap,0,0);
-      }))return;
+    const join=progress;
+    const args=[r.width,r.height,p,hover,x,y,time,join];
+    if(loop&&(cloud||canvas.isConnected&&!sizeChanged)&&render(kind,width,height,args,bitmap=>{
+      if(!visible.has(box)||frameWidth!==r.width||frameHeight!==r.height)return;
+      if(sizeChanged){canvas.width=width;canvas.height=height}
+      g.setTransform(1,0,0,1,0,0);
+      g.drawImage(bitmap,0,0);
+      reveal(join);
+    }))return;
     if(sizeChanged){
       canvas.width=width;canvas.height=height;
     }
     g.setTransform(width/r.width,0,0,height/r.height,0,0);
     g.save();
-    art(g,r.width,r.height,p,hover,x,y,time);
+    art(g,...args);
     g.restore();
-    if(!canvas.isConnected){
-      box.append(canvas);box.setAttribute('data-print-ready','');
-    }
+    reveal(join);
   });
 }
 

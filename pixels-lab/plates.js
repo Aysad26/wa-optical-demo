@@ -5,7 +5,6 @@ const {min,max,sin,cos,abs,floor,PI}=Math;
 const clamp=x=>max(0,min(x,1));
 const ease=x=>clamp(x)**2*(3-2*clamp(x));
 const coal='#111416',white='#f5f6ef',lime='#caff32',paper='#e8eae5';
-const type='900 200px PixelPoster';
 function path(g,points){
   g.beginPath();
   for(const [x,y] of points)g.lineTo(x,y);
@@ -150,50 +149,6 @@ function government(g,w,h,p,hover,x,y){
 }
 
 
-function letter(g,character,x,y,w,h){
-  const m=g.measureText(character);
-  const gw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;
-  const gh=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
-  g.save();g.translate(x,y);g.scale(w/gw,h/gh);
-  g.fillText(character,m.actualBoundingBoxLeft,m.actualBoundingBoxAscent);
-  g.restore();
-}
-
-
-// The still and moving cloud share one silhouette. The spacing of the
-// sections changes with scroll and focus. The numerals stay on the front.
-function cloudPrint(){
-  const cloud=new Path2D(document.getElementById('bitrix-cloud').getAttribute('d'));
-  return function draw(g,w,h,p,hover,x,y){
-    paint(g,w,h,paper);
-    const phase=(p-.47)*3.5+hover*(x-.5)*1.3;
-    const depth=1+.17*sin(phase)+.22*hover;
-    const dx=depth*(57+27*sin(phase)+hover*(x-.5)*60);
-    const dy=depth*(75-16*sin(phase)+hover*(y-.5)*58);
-    const slope=-.13+.10*sin(phase)+hover*(y-.5)*.14;
-    const scale=min(w/734,h/537);
-    g.save();g.translate(w/2,h/2);g.scale(scale,scale);
-    g.transform(1,slope,0,1,0,15);
-    g.font=type;
-    for(let i=10;i>=0;i--){
-      const z=i/10-.5;
-      g.save();
-      g.translate(z*dx,z*dy);
-      g.fillStyle=i===5?lime:coal;
-      g.strokeStyle=paper;
-      g.lineWidth=3.3;
-      g.fill(cloud);g.stroke(cloud);
-      if(i===0){
-        g.fillStyle=paper;
-        letter(g,'2',-123,-45,114,124);
-        letter(g,'4',-3,-45,130,124);
-      }
-      g.restore();
-    }
-    g.restore();
-  };
-}
-
 export async function getPlate(kind){
   if(kind==='development')return dataGlobe();
   if(kind==='design')return knot();
@@ -203,7 +158,9 @@ export async function getPlate(kind){
     return sheet?contact.bind(null,sheet):null;
   }
   if(kind==='crm'){
-    const face=await document.fonts.load(type,'24').catch(()=>[]);
-    return face.length?cloudPrint():null;
+    // On modern devices only the worker needs to build the cloud.
+    const {cumulus}=await import('./cumulus.js');
+    let draw;
+    return (...args)=>(draw??=cumulus())(...args);
   }
 }
