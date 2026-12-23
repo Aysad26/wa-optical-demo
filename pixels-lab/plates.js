@@ -160,26 +160,38 @@ function letter(g,character,x,y,w,h){
 }
 
 
-// Front and back faces remain legible as their stepped projection turns.
-function volume(g,w,h,p,hover,x,y){
-  paint(g,w,h,paper);
-  const phase=3.5*(p-.45)+hover*(x-.61)*1.75;
-  const dx=(.104*cos(phase)+.072*hover*(x-.5))*w;
-  const dy=(-.145+.053*sin(phase*1.7)+.22*hover*(y-.5))*h;
-  const faceW=.716*w,faceH=.616*h;
-  g.font=type;
-  for(let n=18;n>=0;n--){
-    const depth=n/18;
-    const s=1-.09*depth;
-    const X=w/2+dx*(depth-.5),Y=h/2+dy*(depth-.5);
-    const seam=faceW*(.454+.041*sin(phase+.7*depth));
-    g.save();g.translate(X,Y);g.scale(s,s);
-    g.transform(1,.032*sin(phase+.48*depth),-.07*cos(phase-1)*depth,1,0,0);
-    g.fillStyle=n%2===0?coal:n===7||n===9?lime:paper;
-    letter(g,'2',-faceW*.5,-faceH*.5,seam,faceH);
-    letter(g,'4',-faceW*.5+seam+w*.034,-faceH*.5,faceW-seam-w*.034,faceH);
+// The still and moving cloud share one silhouette. The spacing of the
+// sections changes with scroll and focus. The numerals stay on the front.
+function cloudPrint(){
+  const cloud=new Path2D(document.getElementById('bitrix-cloud').getAttribute('d'));
+  return function draw(g,w,h,p,hover,x,y){
+    paint(g,w,h,paper);
+    const phase=(p-.47)*3.5+hover*(x-.5)*1.3;
+    const depth=1+.17*sin(phase)+.22*hover;
+    const dx=depth*(57+27*sin(phase)+hover*(x-.5)*60);
+    const dy=depth*(75-16*sin(phase)+hover*(y-.5)*58);
+    const slope=-.13+.10*sin(phase)+hover*(y-.5)*.14;
+    const scale=min(w/734,h/537);
+    g.save();g.translate(w/2,h/2);g.scale(scale,scale);
+    g.transform(1,slope,0,1,0,15);
+    g.font=type;
+    for(let i=10;i>=0;i--){
+      const z=i/10-.5;
+      g.save();
+      g.translate(z*dx,z*dy);
+      g.fillStyle=i===5?lime:coal;
+      g.strokeStyle=paper;
+      g.lineWidth=3.3;
+      g.fill(cloud);g.stroke(cloud);
+      if(i===0){
+        g.fillStyle=paper;
+        letter(g,'2',-123,-45,114,124);
+        letter(g,'4',-3,-45,130,124);
+      }
+      g.restore();
+    }
     g.restore();
-  }
+  };
 }
 
 export async function getPlate(kind){
@@ -192,6 +204,6 @@ export async function getPlate(kind){
   }
   if(kind==='crm'){
     const face=await document.fonts.load(type,'24').catch(()=>[]);
-    return face.length?volume:null;
+    return face.length?cloudPrint():null;
   }
 }

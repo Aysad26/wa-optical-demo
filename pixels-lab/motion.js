@@ -1,6 +1,6 @@
 import {mountHero} from '../pixels/screen.js?v=page';
-import {getPlate} from './plates.js';
-import {mountInterference} from './interference.js';
+import {getPlate} from './plates.js?v=cloud';
+import {mountInterference} from './interference.js?v=ambient';
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=x=>Math.min(1,Math.max(0,x));
