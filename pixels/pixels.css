@@ -1,0 +1,74 @@
+@font-face {
+  font-family:PixelPoster;
+  src:url('../assets/fonts/bounded-900.woff2') format('woff2');
+  font-weight:900; font-display:swap;
+}
+/* This stylesheet is only loaded by the independent /pixels/ page. */
+.pixel-edition .hero-copy { position:relative; z-index:1 }
+.pixel-edition .hero-scene .wa17-stage { background:transparent; touch-action:pan-y pinch-zoom }
+.pixel-edition .wa17-stage .wa17-fallback {
+  inset:8%; width:84%; height:84%;
+}
+.pixel-edition .hero-scene .wa17-stage .halftone {
+  position:absolute; left:-10%; top:-6%; width:113%; height:112%;
+  max-inline-size:none; z-index:0; pointer-events:none;
+}
+.pixel-edition .wa17-stage .study-canvas { z-index:1 }
+.grain-switch {
+  position:absolute; bottom:0; left:0; width:44px; height:44px;
+  display:grid; place-items:center; background:transparent; color:#171918;
+  border:0; cursor:pointer; padding:0; z-index:2;
+}
+.grain-switch[hidden] { display:none }
+.grain-switch::before,.grain-switch::after { content:""; grid-area:1/1 }
+.grain-switch::before { width:30px; height:30px; background:white; border:1px solid #c8cac8 }
+.grain-switch::after { width:9px; height:11px; border-inline:3px solid; box-sizing:border-box }
+.grain-switch[data-frozen]::after { width:10px; height:12px; border:6px solid transparent; border-left:9px solid; translate:4px }
+.grain-switch:is(:hover,:focus-visible)::before { background:var(--signal); border-color:var(--signal) }
+
+.pixel-edition #services .svc-visual { position:relative; isolation:isolate; overflow:hidden; contain:paint }
+.svc-visual canvas { position:absolute; width:100%; height:100%; inset:0; pointer-events:none }
+.pixel-edition #services [data-print-ready] > img { visibility:hidden }
+@supports (width:1cqw) {
+@media(min-width:701px) {
+  /* Keep the first two plates on a common baseline even at intermediate widths. */
+  .pixel-edition .atlas-cards li:nth-child(-n+2) .svc-visual {
+    aspect-ratio:auto; height:calc((100cqw - var(--ag) * 5 / 7) / 3);
+  }
+  .pixel-edition .atlas-cards { container-type:inline-size }
+}
+}
+@media(max-width:760px) {
+  .pixel-edition .hero-scene .wa17-stage .halftone { left:-4%; top:-4%; width:108%; height:108% }
+  .grain-switch { left:-6px; bottom:-9px }
+  .pixel-edition .hero-scene { margin-block:6px }
+}
+@media(prefers-reduced-motion:reduce),print {
+  .grain-switch { display:none }
+}
+@media print {
+  .pixel-edition .hero-scene canvas { display:none }
+  .pixel-edition .hero-scene .wa17-fallback { visibility:visible }
+}
+.pixel-edition .print-slice { display:none }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .pixel-edition .section-head h2.in-register { position:relative; color:transparent }
+  .pixel-edition .print-slice {
+    display:block; position:absolute; inset:0; color:var(--ink);
+    pointer-events:none; user-select:none; text-wrap:inherit;
+    transform-origin:left center;
+    animation:register .48s cubic-bezier(.2,.76,.14,1) backwards;
+  }
+  .pixel-edition .print-slice.top { clip-path:inset(-15% -2% 63% -5%); --dx:.14em; --sx:.96 }
+  .pixel-edition .print-slice.middle { clip-path:inset(36% -2% 34% -5%); --dx:-.16em; --sx:.89; animation-delay:70ms }
+  .pixel-edition .print-slice.bottom { clip-path:inset(65% -2% -18% -5%); --dx:.18em; --sx:.94; animation-delay:30ms }
+  @keyframes register {
+    from { transform:translateX(var(--dx)) scaleX(var(--sx)) }
+    to { transform:none }
+  }
+}
+@media (forced-colors:active) {
+  .grain-switch::before { border-color:ButtonText }
+  .pixel-edition .print-slice { display:none }
+  .pixel-edition .section-head h2.in-register { color:CanvasText }
+}

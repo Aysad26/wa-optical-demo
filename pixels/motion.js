@@ -1,0 +1,112 @@
+import {mountHero} from './screen.js';
+import {getPlate} from './posters.js';
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=x=>Math.min(1,Math.max(0,x));
+const tracks=new Map();
+const visible=new Set();
+let frame=0;
+const schedule=()=>{
+  if(!frame&&!document.hidden)frame=requestAnimationFrame(update);
+};
+const watch='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.isIntersecting)visible.add(entry.target);
+    else visible.delete(entry.target);
+  }
+  schedule();
+},{rootMargin:'120px 0px'}):null;
+function track(el,render){
+  tracks.set(el,render);
+  if(watch)watch.observe(el);
+  else visible.add(el);
+  schedule();
+}
+function update(){
+  frame=0;
+  if(document.hidden)return;
+  const height=document.documentElement.clientHeight;
+  const positions=Array.from(visible,el=>[el,el.getBoundingClientRect()]);
+  for(const [el,rect] of positions){
+    if(rect.height&&rect.width)tracks.get(el)(rect,height);
+  }
+}
+async function poster(link){
+  const box=link.querySelector('.svc-visual');
+  const art=await getPlate(link.dataset.svcMotion);
+  if(!art)return;
+  const canvas=document.createElement('canvas');
+  canvas.setAttribute('aria-hidden','true');
+  const g=canvas.getContext('2d',{alpha:false});
+  if(!g)return;
+  let x=.5,y=.5,tx=.5,ty=.5,hover=0,focus=false,over=false,previous=0,key='';
+  link.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||reduced.matches)return;
+    const r=box.getBoundingClientRect();
+    tx=clamp((e.clientX-r.left)/r.width);
+    ty=clamp((e.clientY-r.top)/r.height);
+    over=true;schedule();
+  });
+  link.addEventListener('pointerleave',()=>{over=false;schedule()});
+  link.addEventListener('focus',()=>{focus=link.matches(':focus-visible');schedule()});
+  link.addEventListener('blur',()=>{focus=false;schedule()});
+  track(box,(r,vh)=>{
+    const now=performance.now(),elapsed=Math.min(64,now-previous);
+    previous=now;
+    const follow=1-Math.exp(-elapsed/104);
+    const goal=reduced.matches?0:over||focus?1:0;
+    hover=reduced.matches?0:hover+(goal-hover)*follow;
+    x+=((over?tx:.83)-x)*follow;y+=((over?ty:.61)-y)*follow;
+    if(Math.abs(hover-goal)>.002 || (goal && Math.abs(x-(over?tx:.83))+Math.abs(y-(over?ty:.61))>.002))schedule();
+    if(Math.abs(hover-goal)<.002)hover=goal;
+    const p=reduced.matches ? .5 : clamp((vh-r.top)/(vh+r.height));
+    const ratio=Math.min(devicePixelRatio||1,2,1500/r.width);
+    const width=Math.round(r.width*ratio),height=Math.round(r.height*ratio);
+    const next=[width,height,Math.round(p*1200),Math.round(hover*250),Math.round(x*hover*300),Math.round(y*hover*300)].join(':');
+    if(next===key)return;
+    key=next;
+    if(canvas.width!==width||canvas.height!==height){
+      canvas.width=width;canvas.height=height;
+    }
+    g.setTransform(width/r.width,0,0,height/r.height,0,0);
+    g.save();
+    art(g,r.width,r.height,p,hover,x,y);
+    g.restore();
+    if(!canvas.isConnected){
+      box.append(canvas);box.setAttribute('data-print-ready','');
+    }
+  });
+}
+
+// Let headings settle even when the user stops scrolling in the middle
+// of an entrance. Keep the original text and its kerning for the resting pose.
+const headings='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    const el=entry.target;
+    if(!entry.isIntersecting||reduced.matches)continue;
+    headings.unobserve(el);
+    const label=el.textContent;
+    const slices=['top','middle','bottom'].map(name=>{
+      const span=document.createElement('span');
+      span.className='print-slice '+name;
+      span.textContent=label;
+      span.setAttribute('aria-hidden','true');
+      return span;
+    });
+    el.classList.add('in-register');
+    el.append(...slices);
+    const settle=()=>{slices.forEach(s=>s.remove());el.classList.remove('in-register')};
+    slices[1].addEventListener('animationend',settle,{once:true});
+    setTimeout(settle,720);
+  }
+},{threshold:.15}):null;
+mountHero(document.querySelector('[data-wa17]'),reduced);
+document.querySelectorAll('#services .svc-card').forEach(poster);
+document.querySelectorAll('main > .section > .section-head h2').forEach(el=>headings?.observe(el));
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule,{passive:true});
+window.addEventListener('pageshow',schedule);
+document.addEventListener('visibilitychange',schedule);
+reduced.addEventListener('change',schedule);
+if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+document.fonts.ready.then(schedule);
